@@ -41,7 +41,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Banco de España (\href{https://ror.org/02f26yq04}{ROR}) (Data copyright holder) [copyright holder]
+  \item Banco de España (ROR: 02f26yq04, \verb{https://ror.org/02f26yq04}) (Data copyright holder) [copyright holder]
 }
 
 }
