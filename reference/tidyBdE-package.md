@@ -50,5 +50,5 @@ Authors:
 
 Other contributors:
 
-- Banco de España ([ROR](https://ror.org/02f26yq04)) (Data copyright
-  holder) \[copyright holder\]
+- Banco de España (ROR: 02f26yq04, `https://ror.org/02f26yq04`) (Data
+  copyright holder) \[copyright holder\]
