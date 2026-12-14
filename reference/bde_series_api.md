@@ -154,9 +154,9 @@ xr |>
 #> $ codFrecuencia    <chr> "D", "D", "D"
 #> $ decimales        <int> 4, 4, 4
 #> $ simbolo          <chr> "USD", "JPY", "CHF"
-#> $ tendencia        <chr> "+", "+", "+"
-#> $ fechaValor       <date> 2026-12-09, 2026-12-09, 2026-12-09
-#> $ valor            <dbl> 1.0880, 175.3800, 0.9303
+#> $ tendencia        <chr> "-", "-", "-"
+#> $ fechaValor       <date> 2026-12-11, 2026-12-11, 2026-12-11
+#> $ valor            <dbl> 1.0820, 174.4200, 0.9297
 
 # Extract the last 12 months.
 xr |>
@@ -166,8 +166,8 @@ xr |>
   glimpse()
 #> Rows: 262
 #> Columns: 2
-#> $ Date            <date> 2026-12-09, 2026-12-08, 2026-12-07, 2026-12-04, 2026-…
-#> $ DTCCBCEUSDEUR.B <dbl> 1.0880, 1.0846, 1.0865, 1.0801, 1.0827, 1.0856, 1.0907…
+#> $ Date            <date> 2026-12-11, 2026-12-10, 2026-12-09, 2026-12-08, 2026-…
+#> $ DTCCBCEUSDEUR.B <dbl> 1.0820, 1.0855, 1.0880, 1.0846, 1.0865, 1.0801, 1.0827…
 
 # Extract metadata.
 xr |>
@@ -187,14 +187,14 @@ xr |>
 #> $ decimales                <int> 4
 #> $ simbolo                  <chr> "USD"
 #> $ fechaInicio              <date> 1999-01-04
-#> $ fechaFin                 <date> 2026-12-09
+#> $ fechaFin                 <date> 2026-12-11
 #> $ Name                     <chr> "Exchange rates. US dollars per euro (USD/EUR…
 #> $ Description              <chr> "Currency exchange rates. European Central Ba…
 #> $ Units                    <chr> "Dólares de Estados Unidos por Euro"
 #> $ Decimals                 <chr> "4"
-#> $ `Number of observations` <chr> "7.288"
-#> $ `First value`            <chr> "[04/01/1999] 1.0880 USD"
-#> $ `Last value`             <chr> "[09/12/2026] 1.0880 USD"
+#> $ `Number of observations` <chr> "7.290"
+#> $ `First value`            <chr> "[04/01/1999] 1.0820 USD"
+#> $ `Last value`             <chr> "[11/12/2026] 1.0820 USD"
 #> $ `Min value`              <chr> "[26/10/2000] 0.8252 USD"
 #> $ `Max value`              <chr> "[15/07/2008] 1.5990 USD"
 #> $ Source                   <chr> "BANCO CENTRAL EUROPEO"
