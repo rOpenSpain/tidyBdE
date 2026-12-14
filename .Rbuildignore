@@ -61,6 +61,8 @@
 ^vignettes/\.articles_cache$
 ^\.articles_cache$
 ^AGENTS\.md$
+^[.]agents($|/)
+^skills-lock[.]json$
 ^revdep/
 ^pkgdown/
 ^data-raw/
