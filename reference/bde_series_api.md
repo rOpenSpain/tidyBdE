@@ -154,9 +154,9 @@ xr |>
 #> $ codFrecuencia    <chr> "D", "D", "D"
 #> $ decimales        <int> 4, 4, 4
 #> $ simbolo          <chr> "USD", "JPY", "CHF"
-#> $ tendencia        <chr> "-", "-", "+"
-#> $ fechaValor       <date> 2026-12-14, 2026-12-14, 2026-12-14
-#> $ valor            <dbl> 1.0754, 174.0700, 0.9306
+#> $ tendencia        <chr> "-", "-", "-"
+#> $ fechaValor       <date> 2026-12-22, 2026-12-22, 2026-12-22
+#> $ valor            <dbl> 1.0690, 172.8400, 0.9247
 
 # Extract the last 12 months.
 xr |>
@@ -164,10 +164,10 @@ xr |>
   pull(Nombre_de_la_serie) |>
   bde_series_api_load(language = "en", time_range = "12M") |>
   glimpse()
-#> Rows: 261
+#> Rows: 262
 #> Columns: 2
-#> $ Date            <date> 2026-12-14, 2026-12-11, 2026-12-10, 2026-12-09, 2026-…
-#> $ DTCCBCEUSDEUR.B <dbl> 1.0754, 1.0820, 1.0855, 1.0880, 1.0846, 1.0865, 1.0801…
+#> $ Date            <date> 2026-12-22, 2026-12-21, 2026-12-18, 2026-12-17, 2026-…
+#> $ DTCCBCEUSDEUR.B <dbl> 1.0690, 1.0707, 1.0704, 1.0711, 1.0704, 1.0733, 1.0754…
 
 # Extract metadata.
 xr |>
@@ -187,14 +187,14 @@ xr |>
 #> $ decimales                <int> 4
 #> $ simbolo                  <chr> "USD"
 #> $ fechaInicio              <date> 1999-01-04
-#> $ fechaFin                 <date> 2026-12-14
+#> $ fechaFin                 <date> 2026-12-22
 #> $ Name                     <chr> "Exchange rates. US dollars per euro (USD/EUR…
 #> $ Description              <chr> "Currency exchange rates. European Central Ba…
 #> $ Units                    <chr> "Dólares de Estados Unidos por Euro"
 #> $ Decimals                 <chr> "4"
-#> $ `Number of observations` <chr> "7.291"
-#> $ `First value`            <chr> "[04/01/1999] 1.0754 USD"
-#> $ `Last value`             <chr> "[14/12/2026] 1.0754 USD"
+#> $ `Number of observations` <chr> "7.297"
+#> $ `First value`            <chr> "[04/01/1999] 1.0690 USD"
+#> $ `Last value`             <chr> "[22/12/2026] 1.0690 USD"
 #> $ `Min value`              <chr> "[26/10/2000] 0.8252 USD"
 #> $ `Max value`              <chr> "[15/07/2008] 1.5990 USD"
 #> $ Source                   <chr> "BANCO CENTRAL EUROPEO"
