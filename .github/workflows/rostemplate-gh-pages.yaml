@@ -6,7 +6,7 @@ on:
     tags: ["*"]
   schedule:
   - cron: "00 09 15 * *"
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [update-docs]
     types: completed
     branches: [main, master]
