@@ -1,5 +1,8 @@
 url: https://ropenspain.github.io/tidyBdE/
 
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   package: rostemplate
@@ -11,8 +14,9 @@ template:
       creator: "@dhernangomez"
       card: summary_large_image
 
-repo:
-  branch: main
+authors:
+  Banco de España:
+    href: "https://www.bde.es/"
 
 reference:
 - title: Catalog metadata
@@ -66,10 +70,6 @@ articles:
   navbar: Examples
   contents:
   - articles/mainseries
-
-authors:
-  Banco de España:
-    href: "https://www.bde.es/"
 
 redirects:
 - ["articles/Main_Macroeconomic_Series.html", "articles/mainseries.html"]
