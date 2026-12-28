@@ -48,7 +48,7 @@ install.packages(
 )
 ```
 
-## Examples
+## Usage
 
 Banco de España (**BdE**) publishes numerous time series produced by the
 institution or compiled from other sources, such as
@@ -211,6 +211,14 @@ bde_catalog_update()
 
 bde_series_load(573214, update_cache = TRUE)
 ```
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/rOpenSpain/tidyBdE/issues) and see the
+[contributing
+guide](https://ropenspain.github.io/tidyBdE/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
