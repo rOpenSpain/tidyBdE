@@ -10,6 +10,32 @@
 #'
 #' See `vignette("csv_manual", package = "tidyBdE")` for details.
 #'
+#' @section About BdE file naming:
+#' A series alias is a positional code that identifies the location, column or
+#' row of a series in a table. An alias is unique within its context but is not
+#' stable because it may change when a series moves.
+#'
+#' A single time series may appear in different tables, so it can have several
+#' aliases. Use `bde_series_full_load()` when you need to work with aliases or
+#' load a complete file.
+#'
+#' Aliases and bulk CSV file names both depend on the table position. For
+#' example, aliases starting with **BE_6_1** belong to Table 1, Chapter 6 of
+#' the Statistical Bulletin ("BE"), stored in `BE0601.csv`. Both may change,
+#' for example when a new table is inserted before it.
+#'
+#' @section Series identifiers:
+#' BdE identifies each series with a stable sequential number
+#' (`Numero_secuencial`) in bulk CSV files and an API series code
+#' (`Nombre_de_la_serie`) in the Statistics web service
+#' (API).
+#' [bde_series_load()] accepts stable sequential numbers in `series_code`.
+#' [bde_series_api_latest()] and [bde_series_api_load()] use the same argument
+#' for API series codes. Use [bde_catalog_load()] or [bde_catalog_search()] to
+#' find both identifiers.
+#'
+#' @inherit bde_catalogs source
+#'
 #' @param series_code A numeric vector of stable BdE sequential numbers, or
 #'   values coercible with [base::as.double()], from the `Numero_secuencial`
 #'   field of the corresponding catalog. This is not the API series code. See
@@ -59,32 +85,6 @@
 #' otherwise an empty tibble is returned with a message. Set `NOT_CRAN=true` to
 #' allow downloads.
 #'
-#' @section About BdE file naming:
-#' A series alias is a positional code that identifies the location, column or
-#' row of a series in a table. An alias is unique within its context but is not
-#' stable because it may change when a series moves.
-#'
-#' A single time series may appear in different tables, so it can have several
-#' aliases. Use `bde_series_full_load()` when you need to work with aliases or
-#' load a complete file.
-#'
-#' Aliases and bulk CSV file names both depend on the table position. For
-#' example, aliases starting with **BE_6_1** belong to Table 1, Chapter 6 of
-#' the Statistical Bulletin ("BE"), stored in `BE0601.csv`. Both may change,
-#' for example when a new table is inserted before it.
-#'
-#' @section Series identifiers:
-#' BdE identifies each series with a stable sequential number
-#' (`Numero_secuencial`) in bulk CSV files and an API series code
-#' (`Nombre_de_la_serie`) in the Statistics web service
-#' (API).
-#' [bde_series_load()] accepts stable sequential numbers in `series_code`.
-#' [bde_series_api_latest()] and [bde_series_api_load()] use the same argument
-#' for API series codes. Use [bde_catalog_load()] or [bde_catalog_search()] to
-#' find both identifiers.
-#'
-#' @inherit bde_catalogs source
-#'
 #' @seealso
 #' [Indicator wrappers][bde_indicators] retrieve commonly used Spanish
 #'   macroeconomic series.
@@ -94,8 +94,8 @@
 #' @rdname bde_series
 #' @name bde_series
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf bde_check_access()
 #' \donttest{
@@ -304,9 +304,8 @@ bde_series_load <- function(
 }
 
 #' @rdname bde_series
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 bde_series_full_load <- function(
   series_csv,
   parse_dates = TRUE,

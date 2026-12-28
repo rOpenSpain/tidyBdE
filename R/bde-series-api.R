@@ -69,8 +69,8 @@
 #' @rdname bde_series_api
 #' @name bde_series_api
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf bde_check_access()
 #' \donttest{
@@ -193,9 +193,8 @@ bde_series_api_latest <- function(
 }
 
 #' @rdname bde_series_api
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 bde_series_api_load <- function(
   series_code,
   series_label = NULL,

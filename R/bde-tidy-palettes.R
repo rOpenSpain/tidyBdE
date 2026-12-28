@@ -17,9 +17,8 @@
 #' @returns A [character][base::character] vector of hex color codes.
 #'
 #' @family bde_plot
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' # Show the BdE vivid palette.

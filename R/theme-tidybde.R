@@ -16,8 +16,8 @@
 #'
 #' @importFrom ggplot2 %+replace% rel margin
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf bde_check_access()
 #' \donttest{

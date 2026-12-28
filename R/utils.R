@@ -50,8 +50,8 @@
 #'
 #' @concept utils
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' # Supported formats.

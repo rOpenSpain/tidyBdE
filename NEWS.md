@@ -63,9 +63,9 @@
 Mainly changes to the color functions:
 
 - Add the new `bde_qual_pal` palette.
+- Update and review documentation.
 - `bde_vivid_pal()` and `bde_rose_pal()` have been superseded. Use `bde_tidy_palettes()` instead.
 - `scale_color_bde_d()` and related functions now use `bde_tidy_palettes()` and gain two new arguments: `alpha` and `rev`.
-- Update and review documentation.
 
 # tidyBdE 0.3.4
 
@@ -111,10 +111,10 @@ Mainly changes to the color functions:
 
 # tidyBdE 0.2.1
 
-- `bde_series_load()` now tries to coerce characters to numeric values.
-- Export `bde_check_access()`.
 - Improve messages when inconsistencies occur between the catalog and series.
 - Update documentation and vignettes.
+- Export `bde_check_access()`.
+- `bde_series_load()` now tries to coerce characters to numeric values.
 
 # tidyBdE 0.2.0
 
