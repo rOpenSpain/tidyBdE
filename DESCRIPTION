@@ -53,5 +53,5 @@ Encoding: UTF-8
 LazyData: true
 X-schema.org-applicationCategory: Macroeconomics
 X-schema.org-isPartOf: https://ropenspain.es/
-X-schema.org-keywords: api, bde, cran, macroeconomics, r, r-package, ropenspain,
-    rstats, spain, time-series
+X-schema.org-keywords: api, bde, cran, macroeconomics, r, r-package,
+    ropenspain, rstats, spain, time-series

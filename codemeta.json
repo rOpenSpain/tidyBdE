@@ -232,7 +232,7 @@
   "applicationCategory": "Macroeconomics",
   "isPartOf": "https://ropenspain.es/",
   "keywords": ["api", "bde", "cran", "macroeconomics", "r", "r-package", "ropenspain", "rstats", "spain", "time-series"],
-  "fileSize": "1346.646KB",
+  "fileSize": "427.737KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
