@@ -144,6 +144,7 @@ CRAN release: 2024-01-29
 Mainly changes to the color functions:
 
 - Add the new `bde_qual_pal` palette.
+- Update and review documentation.
 - [`bde_vivid_pal()`](https://ropenspain.github.io/tidyBdE/reference/bde_pals.md)
   and
   [`bde_rose_pal()`](https://ropenspain.github.io/tidyBdE/reference/bde_pals.md)
@@ -154,7 +155,6 @@ Mainly changes to the color functions:
   and related functions now use
   [`bde_tidy_palettes()`](https://ropenspain.github.io/tidyBdE/reference/bde_tidy_palettes.md)
   and gain two new arguments: `alpha` and `rev`.
-- Update and review documentation.
 
 ## tidyBdE 0.3.4
 
@@ -240,13 +240,13 @@ CRAN release: 2021-10-29
 
 CRAN release: 2021-10-07
 
-- [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md)
-  now tries to coerce characters to numeric values.
-- Export
-  [`bde_check_access()`](https://ropenspain.github.io/tidyBdE/reference/bde_check_access.md).
 - Improve messages when inconsistencies occur between the catalog and
   series.
 - Update documentation and vignettes.
+- Export
+  [`bde_check_access()`](https://ropenspain.github.io/tidyBdE/reference/bde_check_access.md).
+- [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md)
+  now tries to coerce characters to numeric values.
 
 ## tidyBdE 0.2.0
 
