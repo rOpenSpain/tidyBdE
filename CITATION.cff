@@ -58,14 +58,13 @@ keywords:
 - api
 - bde
 - cran
-- ggplot2
 - macroeconomics
 - r
 - r-package
 - ropenspain
 - rstats
-- series-data
 - spain
+- time-series
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'
