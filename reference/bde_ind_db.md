@@ -19,7 +19,7 @@ A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) of
 
 - Numero_secuencial:
 
-  Sequential number. See
+  Stable sequential number. See
   [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md).
 
 - Nombre_de_la_serie:
@@ -30,6 +30,10 @@ A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) of
 - Descripcion_de_la_serie:
 
   Description of the series in Spanish.
+
+- Frecuencia_de_la_serie:
+
+  Frequency of the series in Spanish.
 
 - Fecha_de_la_primera_observacion:
 

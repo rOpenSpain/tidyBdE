@@ -48,14 +48,14 @@ download](https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.
 
   A numeric vector of stable BdE sequential numbers, or values coercible
   with [`base::as.double()`](https://rdrr.io/r/base/double.html), from
-  the `Numero_secuencial` field of the corresponding series. This is not
-  the API series code. See
+  the `Numero_secuencial` field of the corresponding catalog. This is
+  not the API series code. See
   [`bde_catalog_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_catalogs.md).
 
 - series_label:
 
-  An optional character vector of labels to assign to the extracted
-  series.
+  An optional character vector of unique labels to assign to the
+  extracted series, with one label per series.
 
 - out_format:
 
@@ -75,7 +75,8 @@ download](https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.
 - cache_dir:
 
   Path to a cache directory. The directory can also be set with
-  `options(bde_cache_dir = "path/to/dir")`.
+  `options(bde_cache_dir = "path/to/dir")`. If neither is set, a
+  temporary directory is used.
 
 - update_cache:
 
@@ -118,18 +119,27 @@ and
 
 `bde_series_full_load()` returns a
 [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) with
-a `Date` column and the aliases of the time series columns as described
-in catalog metadata. See
+a `Date` column and one column per series, named with the series alias.
+See
 [`bde_catalog_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_catalogs.md)
 and
 [`vignette("csv_manual", package = "tidyBdE")`](https://ropenspain.github.io/tidyBdE/articles/csv_manual.md)
 for details.
+
+When `extract_metadata = TRUE`, both functions return a tibble with six
+metadata rows. The `Date` column contains the metadata field names and
+`bde_series_load()` ignores `out_format`.
 
 ## Note
 
 These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 `parse_numeric = FALSE` to disable numeric parsing.
+
+If the `NOT_CRAN` environment variable is unset, non-interactive
+sessions such as `Rscript` do not download files. Cached files are still
+used, otherwise an empty tibble is returned with a message. Set
+`NOT_CRAN=true` to allow downloads.
 
 ## About BdE file naming
 
@@ -141,16 +151,16 @@ A single time series may appear in different tables, so it can have
 several aliases. Use `bde_series_full_load()` when you need to work with
 aliases or load a complete file.
 
-The series alias is also used in full CSV files. For example, table
-**be_6_1** represents Table 1, Chapter 6 of the Statistical Bulletin
-("BE"). Although it is unique, it is subject to change, for example when
-a new table is inserted before it.
+Aliases and bulk CSV file names both depend on the table position. For
+example, aliases starting with **BE_6_1** belong to Table 1, Chapter 6
+of the Statistical Bulletin ("BE"), stored in `BE0601.csv`. Both may
+change, for example when a new table is inserted before it.
 
 ## Series identifiers
 
 BdE identifies each series with a stable sequential number
 (`Numero_secuencial`) in bulk CSV files and an API series code
-(`Nombre_de_la_serie`) in the Statistics web service.
+(`Nombre_de_la_serie`) in the Statistics web service (API).
 `bde_series_load()` accepts stable sequential numbers in `series_code`.
 [`bde_series_api_latest()`](https://ropenspain.github.io/tidyBdE/reference/bde_series_api.md)
 and
@@ -177,7 +187,7 @@ Time series functions:
 # \donttest{
 # Show metadata.
 bde_series_load(573234, verbose = TRUE, extract_metadata = TRUE)
-#> ℹ Using temporary cache directory /tmp/RtmpLK9pU8.
+#> ℹ Using temporary cache directory /tmp/Rtmp4MTYyJ.
 #> ✔ Using cached catalog "BE".
 #> ✔ Using cached catalog "SI".
 #> ✔ Using cached catalog "TC".
@@ -185,8 +195,8 @@ bde_series_load(573234, verbose = TRUE, extract_metadata = TRUE)
 #> ✔ Using cached catalog "PB".
 #> ℹ Parsing date columns.
 #> ℹ Extracting series 573234.
-#> ℹ Downloading series 573234 from file TC_1_1.csv (alias "TC_1_1.1").
-#> ℹ Using temporary cache directory /tmp/RtmpLK9pU8/TC.
+#> ℹ Loading series 573234 from file TC_1_1.csv (alias "TC_1_1.1").
+#> ℹ Using temporary cache directory /tmp/Rtmp4MTYyJ/TC.
 #> ℹ Downloading tc_1_1.csv.
 #> # A tibble: 6 × 2
 #>   Date                        `573234`                                          
@@ -200,7 +210,7 @@ bde_series_load(573234, verbose = TRUE, extract_metadata = TRUE)
 
 # Load data.
 bde_series_load(573234, extract_metadata = FALSE)
-#> # A tibble: 7,297 × 2
+#> # A tibble: 7,301 × 2
 #>    Date       `573234`
 #>    <date>        <dbl>
 #>  1 1999-01-04     1.18
@@ -213,7 +223,7 @@ bde_series_load(573234, extract_metadata = FALSE)
 #>  8 1999-01-13     1.17
 #>  9 1999-01-14     1.17
 #> 10 1999-01-15     1.16
-#> # ℹ 7,287 more rows
+#> # ℹ 7,291 more rows
 
 # Load multiple series.
 bde_series_load(c(573234, 573214),
@@ -236,7 +246,7 @@ wide <- bde_series_load(c(573234, 573214),
 
 # Show wide output.
 wide
-#> # A tibble: 7,297 × 3
+#> # A tibble: 7,301 × 3
 #>    Date       `US/EUR` `GBP/EUR`
 #>    <date>        <dbl>     <dbl>
 #>  1 1999-01-04     1.18     0.711
@@ -249,7 +259,7 @@ wide
 #>  8 1999-01-13     1.17     0.708
 #>  9 1999-01-14     1.17     0.706
 #> 10 1999-01-15     1.16     0.704
-#> # ℹ 7,287 more rows
+#> # ℹ 7,291 more rows
 
 # Show long output.
 long <- bde_series_load(c(573234, 573214),
@@ -258,7 +268,7 @@ long <- bde_series_load(c(573234, 573214),
 )
 
 long
-#> # A tibble: 14,594 × 3
+#> # A tibble: 14,602 × 3
 #>    Date       serie_name serie_value
 #>    <date>     <fct>            <dbl>
 #>  1 1999-01-04 US/EUR            1.18
@@ -271,7 +281,7 @@ long
 #>  8 1999-01-13 US/EUR            1.17
 #>  9 1999-01-14 US/EUR            1.17
 #> 10 1999-01-15 US/EUR            1.16
-#> # ℹ 14,584 more rows
+#> # ℹ 14,592 more rows
 
 # Use with ggplot2.
 library(ggplot2)
@@ -280,6 +290,8 @@ ggplot(long, aes(Date, serie_value)) +
   geom_line(aes(group = serie_name, color = serie_name)) +
   scale_color_bde_d() +
   theme_tidybde()
+#> Warning: Removed 4 rows containing missing values or values outside the scale range
+#> (`geom_line()`).
 
 
 # Show metadata for a complete bulk CSV file.
@@ -296,7 +308,7 @@ bde_series_full_load("TI_1_1.csv", extract_metadata = TRUE)
 
 # Load a complete bulk CSV file.
 bde_series_full_load("TI_1_1.csv")
-#> # A tibble: 7,298 × 5
+#> # A tibble: 7,301 × 5
 #>    Date       TI_1_1.1 TI_1_1.2 TI_1_1.3 TI_1_1.4
 #>    <date>        <dbl>    <dbl>    <dbl>    <dbl>
 #>  1 1999-01-01        3       NA     4.5      2   
@@ -309,6 +321,6 @@ bde_series_full_load("TI_1_1.csv")
 #>  8 1999-01-12        3       NA     3.25     2.75
 #>  9 1999-01-13        3       NA     3.25     2.75
 #> 10 1999-01-14        3       NA     3.25     2.75
-#> # ℹ 7,288 more rows
+#> # ℹ 7,291 more rows
 # }
 ```

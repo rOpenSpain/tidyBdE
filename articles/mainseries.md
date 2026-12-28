@@ -3,7 +3,7 @@
 This article presents selected Spanish macroeconomic indicators
 retrieved with **tidyBdE** from Banco de España bulk CSV files.
 
-Last updated: **27-December-2026**.
+Last updated: **28-December-2026**.
 
 ``` r
 
@@ -63,13 +63,18 @@ Figure 4: Unemployment rate
 
 ## Consumer price index
 
+This series is the year-on-year variation of the Harmonized Index of
+Consumer Prices (HICP, *IPCA* in Spanish) for Spain, published by
+Eurostat. It is not the national consumer price index (*IPC*) published
+by INE.
+
 ![Line chart with dates on the horizontal axis and year-on-year consumer
 price change in percent on the vertical axis. Positive values indicate
 inflation and negative values indicate falling consumer prices in Spain.
 The latest observation is labeled with its rate and
 date.](mainseries_files/figure-html/fig-cprix-1.png)
 
-Figure 5: Consumer price index
+Figure 5: Consumer price index (year-on-year variation)
 
 ## Monthly Euribor
 

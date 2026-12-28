@@ -110,9 +110,8 @@
 <li>Users or institutions that download all or most of the information, load it into a database and combine it with other statistical data or their own information.</li>
 </ol>
 <p>The files are designed for both workflows.</p>
-<p>Banco de España organizes statistical charts and tables on its website by statistical publication or by subject. This document covers the publication classification. The Statistics section primarily uses the subject classification. Both classifications contain the same tables and download URLs.</p>
+<p>Banco de España organizes statistical charts and tables on its website by statistical publication or by subject. This document covers the publication classification. The Statistics section primarily uses the subject classification. Both classifications contain the same tables and download URLs, so this guidance applies to both.</p>
 <p>The next section describes the available files, their format and their content. The section on loading CSV files summarizes the required delimiters and regional settings. The annexes list the statistical publications and date formats.</p>
-<p>The guidance in this manual applies to both classifications because they contain the same tables, organized differently.</p>
 </section><section class="level2"><h2 id="time-series-files">Time series files<a class="anchor" aria-label="anchor" href="#time-series-files"></a>
 </h2>
 <p>Files containing the time series for each publication table use the CSV (comma-separated values) format. Commas separate the fields or values in each line or record.</p>
@@ -123,41 +122,42 @@
 <p>For example, the file for all the Statistical Bulletin series is called <code>catalogo_be.csv</code>.</p>
 <p>The catalog file is updated <strong>daily or quarterly</strong>, depending on the publication type.</p>
 <p><strong>Example:</strong> Records of the <code>catalogo_be.csv</code> file</p>
-<pre><code>"Alias de la serie","Número secuencial","Nombre de la serie/Código de la
+<pre><code>"Nombre de la serie","Número secuencial","Alias de la
 serie","Nombre del archivo con los valores de la serie","Descripción de la
 serie","Tipo de variable","Código de unidades","Exponente","Número de
 decimales","Descripción de unidades y exponente","Frecuencia de la serie","Fecha
 de la primera observación","Fecha de la última observación","Número de
 observaciones","Título de la serie","Fuente","Notas"
-"SI_1_1.1",3778094,DSPC102016VP30000_ES14A_TSC.T,"SI_1_1.csv",...
-"SI_1_1.2",805995,D_1KH90101,"SI_1_1.csv",...
-"SI_1_1.3",1832510,D_1KH99500_D09,"SI_1_1.csv",...</code></pre>
+DSPC102020WP31000_ES14A_ZU2_TSC.T,4669414,"BE_1_1.1","BE0101.csv",...
+DSPC102020WP30000_ES13_ZU2_TSC.T,4669413,"BE_1_1.2","BE0101.csv",...
+DSPC102020WP51000_ZU2_TSC.T,4669415,"BE_1_1.3","BE0101.csv",...</code></pre>
 <p><strong>Table time series files</strong></p>
 <p>These files cover the entire sample period for every series in a table. There is one file for each table.</p>
 <p>These files are <strong>updated daily</strong> whenever data for the corresponding table change.</p>
 <p><strong>Example:</strong> Records of a table file</p>
-<pre><code>"ALIAS DE LA SERIE","BE_23_A.1","BE_23_A.2","BE_23_A.3",...
-"NÚMERO SECUENCIAL",3777714,3777708,3777711,...
-"NOMBRE DE LA SERIE/CÓDIGO DE LA SERIE",...
+<pre><code>"CÓDIGO DE LA SERIE",DSPC102020WP31000_ES14A_ZU2_TSC.T,...
+"NÚMERO SECUENCIAL",4669414,4669413,4669415,...
+"ALIAS DE LA SERIE","BE_1_1.1","BE_1_1.2","BE_1_1.3",...
 "DESCRIPCIÓN DE LA SERIE",...
 "DESCRIPCIÓN DE LAS UNIDADES",...
 "FRECUENCIA","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL",...
-"MAR 1995",88400,68435,1203,...
-"JUN 1995",89949,67556,1122,...
-"SEP 1995",87765,68032,1046,...</code></pre>
+"MAR 1995",1109882.68,423793.28,420295.81,...
+"JUN 1995",1121010.77,427557.95,423527.88,...
+"SEP 1995",1123261.35,430698.31,423671.93,...</code></pre>
 <p><strong>File naming convention</strong></p>
-<p>The names of time series files follow the pattern <code>ppccaaa.csv</code>, where:</p>
+<p>The names of Statistical Bulletin files follow the pattern <code>ppccaa.csv</code>, where:</p>
 <ul>
 <li>
 <code>pp</code> is the publication code.</li>
 <li>
 <code>cc</code> is the chapter number.</li>
 <li>
-<code>aaa</code> is the table code.</li>
+<code>aa</code> is the table code.</li>
 <li>
 <code>csv</code> is the file extension.</li>
 </ul>
 <p>For example, <code>be0101.csv</code> contains the series of Table 1 in Chapter 1 of the Statistical Bulletin.</p>
+<p>The other publications separate these elements with underscores and do not pad them with zeros. For example, <code>ti_1_1.csv</code> contains the series of Table 1 in Chapter 1 of the Interest Rates publication.</p>
 <p>Users can download all time series files for a publication in a compressed <code>pp.zip</code> file<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;Files are compressed with &lt;strong&gt;WinZip&lt;/strong&gt;.&lt;/p&gt;"><sup>1</sup></a>. Compressed files following the pattern <code>ppcc.zip</code> contain all files for a chapter.</p>
 <p>For example, <code>be01.zip</code> contains all the time series files of Chapter 1 of the Statistical Bulletin.</p>
 <section class="level3"><h3 id="content-of-the-catalog-file">Content of the catalog file<a class="anchor" aria-label="anchor" href="#content-of-the-catalog-file"></a>
@@ -183,6 +183,7 @@ observaciones","Título de la serie","Fuente","Notas"
 <p>Series aliases are positional and may change when tables are reorganized. To ensure that a series can always be identified, it is assigned a sequential number that remains unchanged throughout its lifetime.</p>
 <p><strong>Nombre de la serie/Código de la serie (API series code)</strong></p>
 <p>This field contains the API series code used in Banco de España databases. In <strong>tidyBdE</strong>, it is returned as <code>Nombre_de_la_serie</code>. Pass this column to the <code>series_code</code> argument of <code><a href="../reference/bde_series_api.html">bde_series_api_latest()</a></code> or <code><a href="../reference/bde_series_api.html">bde_series_api_load()</a></code>. It corresponds to the API <code>series_list</code> parameter.</p>
+<p>The Bank Lending Survey (<code>PB</code>) catalog is an exception because this field contains the series alias. Use <code><a href="../reference/bde_series.html">bde_series_load()</a></code> with <code>extract_metadata = TRUE</code> to get the API series code.</p>
 <p><strong>Nombre del archivo con los valores de la serie (name of the file containing the series values)</strong></p>
 <p>This field gives the name of the table file that contains the series observations.</p>
 <p><strong>Descripción de la serie (series description)</strong></p>
@@ -226,7 +227,7 @@ observaciones","Título de la serie","Fuente","Notas"
 <p>This field shows the precision with which the series is measured.</p>
 <p><strong>Descripción de unidades y exponente (description of units and exponent)</strong></p>
 <p>This field describes the unit and exponent codes.</p>
-<p><strong>Frecuencia (frequency)</strong></p>
+<p><strong>Frecuencia de la serie (series frequency)</strong></p>
 <p>This field reports the highest frequency at which the series appears in the table. For example, if a series appears at monthly and annual frequencies, the file reports its frequency as monthly. The available frequencies are:</p>
 <ul>
 <li>DIARIA (daily).</li>
@@ -243,7 +244,7 @@ observaciones","Título de la serie","Fuente","Notas"
 <p>This field gives the date of the last observation in the sample period covered by the series file. The date format depends on the series frequency. See <a href="#annex-ii-date-formats">Annex II: Date formats</a> for details.</p>
 <p><strong>Número de observaciones (number of observations)</strong></p>
 <p>This field gives the number of observations in the sample period covered by the series file.</p>
-<p><strong>Título (title)</strong></p>
+<p><strong>Título de la serie (series title)</strong></p>
 <p>This field describes the economic concept measured or represented by the series. It complements the description field and consists of character strings separated by <code>/</code>.</p>
 <p><strong>Fuente (source)</strong></p>
 <p>This field describes the original source of the series and consists of character strings separated by <code>/</code>.</p>
@@ -255,9 +256,9 @@ observaciones","Título de la serie","Fuente","Notas"
 <p><strong>Header lines</strong></p>
 <p>The six header lines contain:</p>
 <ol type="1">
-<li>Series aliases.</li>
-<li>Sequential numbers.</li>
 <li>API series codes.</li>
+<li>Sequential numbers.</li>
+<li>Series aliases.</li>
 <li>Series descriptions.</li>
 <li>Descriptions of units.</li>
 <li>Frequencies.</li>

@@ -38,6 +38,11 @@ See
 [`vignette("csv_manual", package = "tidyBdE")`](https://ropenspain.github.io/tidyBdE/articles/csv_manual.md)
 for details.
 
+Values with only a month and year are converted to the first day of the
+month. Values with only a year are converted to December 31. Unsupported
+formats usually return `NA`, but ISO dates such as `"2010-01-12"` can be
+parsed incorrectly.
+
 ## See also
 
 - [`bde_catalog_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_catalogs.md)

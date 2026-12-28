@@ -1,8 +1,8 @@
-# Superseded BdE palettes
+# Deprecated BdE palettes
 
-**\[superseded\]**
+**\[deprecated\]**
 
-These palettes have been superseded. Use
+These palettes are deprecated. Use
 [`bde_tidy_palettes()`](https://ropenspain.github.io/tidyBdE/reference/bde_tidy_palettes.md)
 instead.
 
@@ -18,7 +18,7 @@ bde_rose_pal(...)
 
 - ...:
 
-  Additional arguments.
+  Ignored.
 
 ## Value
 

@@ -1,7 +1,7 @@
 # BdE color palettes
 
 These palettes are manually defined based on BdE publications. Each
-palette contains at most six colors.
+palette contains six colors.
 
 ## Usage
 
@@ -18,7 +18,8 @@ bde_tidy_palettes(
 
 - n:
 
-  The number of colors to return. Must be at least `1`.
+  The number of colors to return, from `1` to `6`. Larger values return
+  all six colors with a warning.
 
 - palette:
 

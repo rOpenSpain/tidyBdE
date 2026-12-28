@@ -47,7 +47,8 @@ download](https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.
 - cache_dir:
 
   Path to a cache directory. The directory can also be set with
-  `options(bde_cache_dir = "path/to/dir")`.
+  `options(bde_cache_dir = "path/to/dir")`. If neither is set, a
+  temporary directory is used.
 
 - update_cache:
 
@@ -75,7 +76,8 @@ the requested time series catalog metadata. See
 for details.
 
 `bde_catalog_update()` returns a
-[list](https://rdrr.io/r/base/list.html) of download results, invisibly.
+[list](https://rdrr.io/r/base/list.html) of logical download results,
+invisibly, or an empty tibble if BdE resources are unavailable.
 
 `bde_catalog_search()` returns a
 [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) with
@@ -99,14 +101,21 @@ Use `"ALL"` as a shorthand for loading or updating all catalogs at once.
 If the requested catalog is not cached, `bde_catalog_load()` calls
 `bde_catalog_update()`.
 
+If the `NOT_CRAN` environment variable is unset, non-interactive
+sessions such as `Rscript` do not download files. Cached files are still
+used. Set `NOT_CRAN=true` to allow downloads.
+
 **Note:** BdE catalog metadata is currently available in Spanish only.
 Therefore, search terms passed to `bde_catalog_search()` must be in
 Spanish to retrieve results.
 
 `bde_catalog_search()` uses
-[`base::grep()`](https://rdrr.io/r/base/grep.html) to find matches in
-the catalog metadata. You can pass [regular
+[`base::grep()`](https://rdrr.io/r/base/grep.html) to find
+case-insensitive matches in the sequential number, alias, file name,
+description and title of each series. It does not search API series
+codes. You can pass [regular
 expressions](https://rdrr.io/r/base/regex.html) to broaden the search.
+An error is raised if no rows match.
 
 ## See also
 
@@ -119,9 +128,9 @@ Time series functions:
 ``` r
 # \donttest{
 bde_catalog_load("TI", verbose = TRUE)
-#> ℹ Using temporary cache directory /tmp/RtmpLK9pU8.
+#> ℹ Using temporary cache directory /tmp/Rtmp4MTYyJ.
 #> ℹ Downloading catalog "TI".
-#> ✔ Using cache directory /tmp/RtmpLK9pU8.
+#> ✔ Using cache directory /tmp/Rtmp4MTYyJ.
 #> ℹ Updating 1 catalog file: "TI".
 #> ℹ Downloading catalogo_ti.csv.
 #> ℹ Parsing date columns.
@@ -205,7 +214,7 @@ bde_catalog_search("Francia(.*)PIB|Italia(.*)PIB|Alemania(.*)PIB")
 #> #   Titulo_de_la_serie <chr>, Fuente <chr>, Notas <chr>
 
 bde_catalog_update("TI", verbose = TRUE)
-#> ℹ Using temporary cache directory /tmp/RtmpLK9pU8.
+#> ℹ Using temporary cache directory /tmp/Rtmp4MTYyJ.
 #> ℹ Updating 1 catalog file: "TI".
 #> ℹ Downloading catalogo_ti.csv.
 # }

@@ -35,8 +35,8 @@ download](https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.
 
 - series_label:
 
-  An optional character vector of labels to assign to the extracted
-  series.
+  An optional character vector of unique labels to assign to the
+  extracted series, with one label per series.
 
 - ...:
 
@@ -71,7 +71,8 @@ download](https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.
   `cache_dir`
 
   :   Path to a cache directory. The directory can also be set with
-      `options(bde_cache_dir = "path/to/dir")`.
+      `options(bde_cache_dir = "path/to/dir")`. If neither is set, a
+      temporary directory is used.
 
   `verbose`
 
@@ -87,14 +88,19 @@ with the requested indicator series.
 These functions are convenient wrappers for
 [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md)
 that retrieve specific series. Use
-`verbose = TRUE, extract_metadata = TRUE` to inspect the metadata and
-source.
+`verbose = TRUE, extract_metadata = TRUE` to inspect the series metadata
+and the name of the source file.
 
 ## Note
 
 These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 `parse_numeric = FALSE` to disable numeric parsing.
+
+If the `NOT_CRAN` environment variable is unset, non-interactive
+sessions such as `Rscript` do not download files. Cached files are still
+used, otherwise an empty tibble is returned with a message. Set
+`NOT_CRAN=true` to allow downloads.
 
 ## See also
 

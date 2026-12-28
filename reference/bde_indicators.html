@@ -92,8 +92,8 @@ is available in <a href="bde_ind_db.html">bde_ind_db</a>.</p>
 
 
 <dl><dt id="arg-series-label">series_label<a class="anchor" aria-label="anchor" href="#arg-series-label"></a></dt>
-<dd><p>An optional character vector of labels to assign to the
-extracted series.</p></dd>
+<dd><p>An optional character vector of unique labels to assign
+to the extracted series, with one label per series.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -119,7 +119,8 @@ with the requested series.</p></dd>
 
     <dt><code>cache_dir</code></dt>
 <dd><p>Path to a cache directory. The directory can also be set
-with <code>options(bde_cache_dir = "path/to/dir")</code>.</p></dd>
+with <code>options(bde_cache_dir = "path/to/dir")</code>. If neither is set, a
+temporary directory is used.</p></dd>
 
     <dt><code>verbose</code></dt>
 <dd><p>Logical. If <code>TRUE</code>, display informative messages.</p></dd>
@@ -136,13 +137,17 @@ with <code>options(bde_cache_dir = "path/to/dir")</code>.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>These functions are convenient wrappers for <code><a href="bde_series.html">bde_series_load()</a></code> that
 retrieve specific series. Use <code>verbose = TRUE, extract_metadata = TRUE</code> to
-inspect the metadata and source.</p>
+inspect the series metadata and the name of the source file.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 <code>parse_numeric = FALSE</code> to disable numeric parsing.</p>
+<p>If the <code>NOT_CRAN</code> environment variable is unset, non-interactive sessions
+such as <code>Rscript</code> do not download files. Cached files are still used,
+otherwise an empty tibble is returned with a message. Set <code>NOT_CRAN=true</code> to
+allow downloads.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

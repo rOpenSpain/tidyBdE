@@ -110,13 +110,13 @@ all series included in that file.</p>
 <dl><dt id="arg-series-code">series_code<a class="anchor" aria-label="anchor" href="#arg-series-code"></a></dt>
 <dd><p>A numeric vector of stable BdE sequential numbers, or
 values coercible with <code><a href="https://rdrr.io/r/base/double.html" class="external-link">base::as.double()</a></code>, from the <code>Numero_secuencial</code>
-field of the corresponding series. This is not the API series code. See
+field of the corresponding catalog. This is not the API series code. See
 <code><a href="bde_catalogs.html">bde_catalog_load()</a></code>.</p></dd>
 
 
 <dt id="arg-series-label">series_label<a class="anchor" aria-label="anchor" href="#arg-series-label"></a></dt>
-<dd><p>An optional character vector of labels to assign to the
-extracted series.</p></dd>
+<dd><p>An optional character vector of unique labels to assign
+to the extracted series, with one label per series.</p></dd>
 
 
 <dt id="arg-out-format">out_format<a class="anchor" aria-label="anchor" href="#arg-out-format"></a></dt>
@@ -136,7 +136,8 @@ vectors. See <strong>Note</strong>.</p></dd>
 
 <dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a></dt>
 <dd><p>Path to a cache directory. The directory can also be set
-with <code>options(bde_cache_dir = "path/to/dir")</code>.</p></dd>
+with <code>options(bde_cache_dir = "path/to/dir")</code>. If neither is set, a
+temporary directory is used.</p></dd>
 
 
 <dt id="arg-update-cache">update_cache<a class="anchor" aria-label="anchor" href="#arg-update-cache"></a></dt>
@@ -172,15 +173,22 @@ Long format is more suitable for creating plots with
 <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code>. See also <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">tidyr::pivot_longer()</a></code> and
 <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">tidyr::pivot_wider()</a></code>.</p>
 <p><code>bde_series_full_load()</code> returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with a <code>Date</code>
-column and the aliases of the time series columns as described in catalog
-metadata. See <code><a href="bde_catalogs.html">bde_catalog_load()</a></code> and
-<code><a href="../articles/csv_manual.html">vignette("csv_manual", package = "tidyBdE")</a></code> for details.</p>
+column and one column per series, named with the series alias. See
+<code><a href="bde_catalogs.html">bde_catalog_load()</a></code> and <code><a href="../articles/csv_manual.html">vignette("csv_manual", package = "tidyBdE")</a></code> for
+details.</p>
+<p>When <code>extract_metadata = TRUE</code>, both functions return a tibble with six
+metadata rows. The <code>Date</code> column contains the metadata field names and
+<code>bde_series_load()</code> ignores <code>out_format</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 <code>parse_numeric = FALSE</code> to disable numeric parsing.</p>
+<p>If the <code>NOT_CRAN</code> environment variable is unset, non-interactive sessions
+such as <code>Rscript</code> do not download files. Cached files are still used,
+otherwise an empty tibble is returned with a message. Set <code>NOT_CRAN=true</code> to
+allow downloads.</p>
     </div>
     <div class="section level2">
     <h2 id="about-bde-file-naming">About BdE file naming<a class="anchor" aria-label="anchor" href="#about-bde-file-naming"></a></h2>
@@ -192,10 +200,10 @@ stable because it may change when a series moves.</p>
 <p>A single time series may appear in different tables, so it can have several
 aliases. Use <code>bde_series_full_load()</code> when you need to work with aliases or
 load a complete file.</p>
-<p>The series alias is also used in full CSV files. For example, table
-<strong>be_6_1</strong> represents Table 1, Chapter 6 of the Statistical Bulletin
-("BE"). Although it is unique, it is subject to change, for example when a
-new table is inserted before it.</p>
+<p>Aliases and bulk CSV file names both depend on the table position. For
+example, aliases starting with <strong>BE_6_1</strong> belong to Table 1, Chapter 6 of
+the Statistical Bulletin ("BE"), stored in <code>BE0601.csv</code>. Both may change,
+for example when a new table is inserted before it.</p>
     </div>
     <div class="section level2">
     <h2 id="series-identifiers">Series identifiers<a class="anchor" aria-label="anchor" href="#series-identifiers"></a></h2>
@@ -203,7 +211,8 @@ new table is inserted before it.</p>
 
 <p>BdE identifies each series with a stable sequential number
 (<code>Numero_secuencial</code>) in bulk CSV files and an API series code
-(<code>Nombre_de_la_serie</code>) in the Statistics web service.
+(<code>Nombre_de_la_serie</code>) in the Statistics web service
+(API).
 <code>bde_series_load()</code> accepts stable sequential numbers in <code>series_code</code>.
 <code><a href="bde_series_api.html">bde_series_api_latest()</a></code> and <code><a href="bde_series_api.html">bde_series_api_load()</a></code> use the same argument
 for API series codes. Use <code><a href="bde_catalogs.html">bde_catalog_load()</a></code> or <code><a href="bde_catalogs.html">bde_catalog_search()</a></code> to
@@ -223,7 +232,7 @@ macroeconomic series.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># Show metadata.</span></span></span>
 <span class="r-in"><span><span class="fu">bde_series_load</span><span class="op">(</span><span class="fl">573234</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span>, extract_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/RtmpLK9pU8</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/Rtmp4MTYyJ</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cached catalog "BE".</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cached catalog "SI".</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cached catalog "TC".</span>
@@ -231,8 +240,8 @@ macroeconomic series.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cached catalog "PB".</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Parsing date columns.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Extracting series <span style="color: #0000BB;">573234</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading series <span style="color: #0000BB;">573234</span> from file <span style="color: #0000BB;">TC_1_1.csv</span> (alias <span style="color: #0000BB;">"TC_1_1.1"</span>).</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/RtmpLK9pU8/TC</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Loading series <span style="color: #0000BB;">573234</span> from file <span style="color: #0000BB;">TC_1_1.csv</span> (alias <span style="color: #0000BB;">"TC_1_1.1"</span>).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/Rtmp4MTYyJ/TC</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">tc_1_1.csv</span>.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Date                        `573234`                                          </span>
@@ -246,7 +255,7 @@ macroeconomic series.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load data.</span></span></span>
 <span class="r-in"><span><span class="fu">bde_series_load</span><span class="op">(</span><span class="fl">573234</span>, extract_metadata <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,297 × 2</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,301 × 2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Date       `573234`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1999-01-04     1.18</span>
@@ -259,7 +268,7 @@ macroeconomic series.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1999-01-13     1.17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1999-01-14     1.17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1999-01-15     1.16</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,287 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,291 more rows</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load multiple series.</span></span></span>
 <span class="r-in"><span><span class="fu">bde_series_load</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">573234</span>, <span class="fl">573214</span><span class="op">)</span>,</span></span>
@@ -282,7 +291,7 @@ macroeconomic series.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show wide output.</span></span></span>
 <span class="r-in"><span><span class="va">wide</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,297 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,301 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Date       `US/EUR` `GBP/EUR`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1999-01-04     1.18     0.711</span>
@@ -295,7 +304,7 @@ macroeconomic series.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1999-01-13     1.17     0.708</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1999-01-14     1.17     0.706</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1999-01-15     1.16     0.704</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,287 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,291 more rows</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show long output.</span></span></span>
 <span class="r-in"><span><span class="va">long</span> <span class="op">&lt;-</span> <span class="fu">bde_series_load</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">573234</span>, <span class="fl">573214</span><span class="op">)</span>,</span></span>
@@ -304,7 +313,7 @@ macroeconomic series.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">long</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 14,594 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 14,602 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Date       serie_name serie_value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1999-01-04 US/EUR            1.18</span>
@@ -317,7 +326,7 @@ macroeconomic series.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1999-01-13 US/EUR            1.17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1999-01-14 US/EUR            1.17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1999-01-15 US/EUR            1.16</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 14,584 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 14,592 more rows</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use with ggplot2.</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span></span>
@@ -326,6 +335,8 @@ macroeconomic series.</p>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>group <span class="op">=</span> <span class="va">serie_name</span>, color <span class="op">=</span> <span class="va">serie_name</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="scales_bde.html">scale_color_bde_d</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="theme_tidybde.html">theme_tidybde</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Removed 4 rows containing missing values or values outside the scale range</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> (`geom_line()`).</span>
 <span class="r-plt img"><img src="bde_series-1.png" alt="" width="2188" height="1352"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show metadata for a complete bulk CSV file.</span></span></span>
@@ -342,7 +353,7 @@ macroeconomic series.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load a complete bulk CSV file.</span></span></span>
 <span class="r-in"><span><span class="fu">bde_series_full_load</span><span class="op">(</span><span class="st">"TI_1_1.csv"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,298 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7,301 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    Date       TI_1_1.1 TI_1_1.2 TI_1_1.3 TI_1_1.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1999-01-01        3       <span style="color: #BB0000;">NA</span>     4.5      2   </span>
@@ -355,7 +366,7 @@ macroeconomic series.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1999-01-12        3       <span style="color: #BB0000;">NA</span>     3.25     2.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1999-01-13        3       <span style="color: #BB0000;">NA</span>     3.25     2.75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1999-01-14        3       <span style="color: #BB0000;">NA</span>     3.25     2.75</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,288 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7,291 more rows</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

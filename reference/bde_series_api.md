@@ -7,13 +7,14 @@ service
 (API)**](https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html).
 
 The API is a JSON web service that provides URL-based access to
-information available in the Statistics section of Banco de España and
-the BIEST application.
+information available in the Statistics section of the Banco de España
+website and the BIEST application.
 
 The API defines two request types. `bde_series_api_latest()` uses the
 Latest Data request to obtain the latest published observation for one
 or more series. `bde_series_api_load()` uses the Series List request to
-obtain the details of one or more complete series and their metadata.
+obtain the observations or metadata of one or more series for a given
+time range.
 
 ## Usage
 
@@ -52,8 +53,8 @@ bde_series_api_load(
 
 - series_label:
 
-  An optional character vector of labels to assign to the extracted
-  series.
+  An optional character vector of unique labels to assign to the
+  extracted series, with one label per series.
 
 - out_format:
 
@@ -85,11 +86,13 @@ fields returned by the Latest Data request such as `serie`,
 `bde_series_api_load()` returns a
 [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html). When
 `extract_metadata = FALSE`, API dates are parsed as
-[`Date`](https://rdrr.io/r/base/as.Date.html) values and observations
-are returned in wide or long format according to `out_format`. When
-`extract_metadata = TRUE`, it returns one row per valid series with
-fields returned by the Series List request, including `fechaInicio`,
-`fechaFin` and metadata fields derived from `informacion`.
+[`Date`](https://rdrr.io/r/base/as.Date.html) values. With
+`out_format = "wide"`, each series is in a separate column named
+according to `series_label`. With `out_format = "long"`, the columns are
+`Date`, `serie_name` and `serie_value`. When `extract_metadata = TRUE`,
+it returns one row per valid series with fields returned by the Series
+List request, including `fechaInicio`, `fechaFin` and metadata fields
+derived from `informacion`.
 
 ## Details
 
@@ -110,7 +113,7 @@ for the series frequency. For example, monthly series return `"30M"`.
 
 BdE identifies each series with a stable sequential number
 (`Numero_secuencial`) in bulk CSV files and an API series code
-(`Nombre_de_la_serie`) in the Statistics web service.
+(`Nombre_de_la_serie`) in the Statistics web service (API).
 [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md)
 accepts stable sequential numbers in `series_code`.
 `bde_series_api_latest()` and `bde_series_api_load()` use the same
@@ -154,9 +157,9 @@ xr |>
 #> $ codFrecuencia    <chr> "D", "D", "D"
 #> $ decimales        <int> 4, 4, 4
 #> $ simbolo          <chr> "USD", "JPY", "CHF"
-#> $ tendencia        <chr> "-", "-", "-"
-#> $ fechaValor       <date> 2026-12-22, 2026-12-22, 2026-12-22
-#> $ valor            <dbl> 1.0690, 172.8400, 0.9247
+#> $ tendencia        <chr> "+", "+", "="
+#> $ fechaValor       <date> 2026-12-24, 2026-12-24, 2026-12-24
+#> $ valor            <dbl> 1.0695, 173.2100, 0.9249
 
 # Extract the last 12 months.
 xr |>
@@ -166,8 +169,8 @@ xr |>
   glimpse()
 #> Rows: 262
 #> Columns: 2
-#> $ Date            <date> 2026-12-22, 2026-12-21, 2026-12-18, 2026-12-17, 2026-…
-#> $ DTCCBCEUSDEUR.B <dbl> 1.0690, 1.0707, 1.0704, 1.0711, 1.0704, 1.0733, 1.0754…
+#> $ Date            <date> 2026-12-24, 2026-12-23, 2026-12-22, 2026-12-21, 2026-…
+#> $ DTCCBCEUSDEUR.B <dbl> 1.0695, 1.0678, 1.0690, 1.0707, 1.0704, 1.0711, 1.0704…
 
 # Extract metadata.
 xr |>
@@ -187,14 +190,14 @@ xr |>
 #> $ decimales                <int> 4
 #> $ simbolo                  <chr> "USD"
 #> $ fechaInicio              <date> 1999-01-04
-#> $ fechaFin                 <date> 2026-12-22
+#> $ fechaFin                 <date> 2026-12-24
 #> $ Name                     <chr> "Exchange rates. US dollars per euro (USD/EUR…
 #> $ Description              <chr> "Currency exchange rates. European Central Ba…
 #> $ Units                    <chr> "Dólares de Estados Unidos por Euro"
 #> $ Decimals                 <chr> "4"
-#> $ `Number of observations` <chr> "7.297"
-#> $ `First value`            <chr> "[04/01/1999] 1.0690 USD"
-#> $ `Last value`             <chr> "[22/12/2026] 1.0690 USD"
+#> $ `Number of observations` <chr> "7.299"
+#> $ `First value`            <chr> "[04/01/1999] 1.0695 USD"
+#> $ `Last value`             <chr> "[24/12/2026] 1.0695 USD"
 #> $ `Min value`              <chr> "[26/10/2000] 0.8252 USD"
 #> $ `Max value`              <chr> "[15/07/2008] 1.5990 USD"
 #> $ Source                   <chr> "BANCO CENTRAL EUROPEO"

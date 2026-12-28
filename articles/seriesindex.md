@@ -1,7 +1,7 @@
 # Series index
 
 This article lists the time series described in Banco de España catalog
-metadata. Last updated: **27-December-2026**.
+metadata. Last updated: **28-December-2026**.
 
 Use the stable sequential number (`Numero_secuencial`) with
 [`bde_series_load()`](https://ropenspain.github.io/tidyBdE/reference/bde_series.md)
@@ -27,7 +27,7 @@ library(tidyverse)
 # Search for French GDP.
 fr <- bde_catalog_search("Francia(.*)PIB")
 
-# Display the table in the vignette.
+# Display the table in the article.
 fr |>
   select(Numero_secuencial, Descripcion_de_la_serie) |>
   knitr::kable()
@@ -77,7 +77,7 @@ fr |>
   as.double() |>
   # Load the series metadata.
   bde_series_load(extract_metadata = TRUE) |>
-  # Display the table in the vignette.
+  # Display the table in the article.
   knitr::kable()
 ```
 
@@ -90,4 +90,4 @@ fr |>
 | DESCRIPCIÓN DE LAS UNIDADES | Porcentaje |
 | FRECUENCIA | TRIMESTRAL |
 
-Table 2: Metadata of the indicator
+Table 2: Series metadata

@@ -57,6 +57,16 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tidybde-development-version">tidyBdE (development version)<a class="anchor" aria-label="anchor" href="#tidybde-development-version"></a></h2>
 <ul><li>The minimum required <strong>R</strong> version is now 4.2.0 to support current <strong>ggplot2</strong> dependencies.</li>
+<li>
+<code><a href="../reference/bde_catalogs.html">bde_catalog_load()</a></code> now completes the series aliases and file names missing from the Bank Lending Survey (<code>"PB"</code>) catalog, so <code><a href="../reference/bde_series.html">bde_series_load()</a></code> can load these series.</li>
+<li>
+<code>bde_ind_*()</code> functions now return an empty tibble instead of an error when BdE resources are unavailable or the series cannot be downloaded.</li>
+<li>
+<code><a href="../reference/bde_series.html">bde_series_load()</a></code> now returns an empty tibble instead of an error when a series file cannot be downloaded or is empty. Other requested series are still returned.</li>
+<li>
+<code><a href="../reference/scales_bde.html">scale_color_bde_c()</a></code> and <code><a href="../reference/scales_bde.html">scale_fill_bde_c()</a></code> now accept <strong>ggplot2</strong> guide functions and objects in <code>guide</code>, in addition to guide names.</li>
+<li>
+<code><a href="../reference/scales_bde.html">scale_color_bde_c()</a></code> and <code><a href="../reference/scales_bde.html">scale_fill_bde_c()</a></code> now reverse the <code>bde_rose_pal</code> gradient correctly when <code>rev = TRUE</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.7.1" id="tidybde-071">tidyBdE 0.7.1<a class="anchor" aria-label="anchor" href="#tidybde-071"></a></h2><p class="text-muted">CRAN release: 2026-08-25</p>

@@ -110,7 +110,8 @@ catalog. See <strong>Details</strong>.</p></dd>
 
 <dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a></dt>
 <dd><p>Path to a cache directory. The directory can also be set
-with <code>options(bde_cache_dir = "path/to/dir")</code>.</p></dd>
+with <code>options(bde_cache_dir = "path/to/dir")</code>. If neither is set, a
+temporary directory is used.</p></dd>
 
 
 <dt id="arg-update-cache">update_cache<a class="anchor" aria-label="anchor" href="#arg-update-cache"></a></dt>
@@ -137,8 +138,8 @@ with <code>options(bde_cache_dir = "path/to/dir")</code>.</p></dd>
     <p><code>bde_catalog_load()</code> returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with the requested
 time series catalog metadata. See
 <code><a href="../articles/csv_manual.html">vignette("csv_manual", package = "tidyBdE")</a></code> for details.</p>
-<p><code>bde_catalog_update()</code> returns a <a href="https://rdrr.io/r/base/list.html" class="external-link">list</a> of download results,
-invisibly.</p>
+<p><code>bde_catalog_update()</code> returns a <a href="https://rdrr.io/r/base/list.html" class="external-link">list</a> of logical download
+results, invisibly, or an empty tibble if BdE resources are unavailable.</p>
 <p><code>bde_catalog_search()</code> returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with matching
 catalog rows.</p>
     </div>
@@ -147,12 +148,17 @@ catalog rows.</p>
     <p>Accepted values for <code>catalog</code> are:</p><table class="table table"><tr><td><strong>CODE</strong></td><td><strong>PUBLICATION</strong></td><td><strong>UPDATE FREQUENCY</strong></td><td><strong>FREQUENCY</strong></td></tr><tr><td><code>"BE"</code></td><td>Statistical Bulletin</td><td>Daily</td><td>Monthly</td></tr><tr><td><code>"SI"</code></td><td>Summary Indicators</td><td>Daily</td><td>Daily</td></tr><tr><td><code>"TC"</code></td><td>Exchange Rates</td><td>Daily</td><td>Daily</td></tr><tr><td><code>"TI"</code></td><td>Interest Rates</td><td>Daily</td><td>Daily</td></tr><tr><td><code>"PB"</code></td><td>Bank Lending Survey</td><td>Quarterly</td><td>Quarterly</td></tr></table><p>Use <code>"ALL"</code> as a shorthand for loading or updating all catalogs at once.</p>
 <p>If the requested catalog is not cached, <code>bde_catalog_load()</code> calls
 <code>bde_catalog_update()</code>.</p>
+<p>If the <code>NOT_CRAN</code> environment variable is unset, non-interactive sessions
+such as <code>Rscript</code> do not download files. Cached files are still used. Set
+<code>NOT_CRAN=true</code> to allow downloads.</p>
 <p><strong>Note:</strong> BdE catalog metadata is currently available in Spanish only.
 Therefore, search terms passed to <code>bde_catalog_search()</code> must be in Spanish
 to retrieve results.</p>
-<p><code>bde_catalog_search()</code> uses <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">base::grep()</a></code> to find matches in the catalog
-metadata. You can pass <a href="https://rdrr.io/r/base/regex.html" class="external-link">regular expressions</a> to broaden the
-search.</p>
+<p><code>bde_catalog_search()</code> uses <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">base::grep()</a></code> to find case-insensitive matches
+in the sequential number, alias, file name, description and title of each
+series. It does not search API series codes. You can pass
+<a href="https://rdrr.io/r/base/regex.html" class="external-link">regular expressions</a> to broaden the search. An error is raised
+if no rows match.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -165,9 +171,9 @@ search.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="fu">bde_catalog_load</span><span class="op">(</span><span class="st">"TI"</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/RtmpLK9pU8</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/Rtmp4MTYyJ</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading catalog "TI".</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cache directory <span style="color: #0000BB;">/tmp/RtmpLK9pU8</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Using cache directory <span style="color: #0000BB;">/tmp/Rtmp4MTYyJ</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Updating 1 catalog file: <span style="color: #0000BB;">"TI"</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">catalogo_ti.csv</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Parsing date columns.</span>
@@ -251,7 +257,7 @@ search.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   Titulo_de_la_serie &lt;chr&gt;, Fuente &lt;chr&gt;, Notas &lt;chr&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">bde_catalog_update</span><span class="op">(</span><span class="st">"TI"</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/RtmpLK9pU8</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Using temporary cache directory <span style="color: #0000BB;">/tmp/Rtmp4MTYyJ</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Updating 1 catalog file: <span style="color: #0000BB;">"TI"</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading <span style="color: #0000BB;">catalogo_ti.csv</span>.</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

@@ -25,8 +25,8 @@ de España'.
 - [Selected
   indicators](https://ropenspain.github.io/tidyBdE/reference/bde_indicators.md)
 
-- [`bde_tidy_palettes()`](https://ropenspain.github.io/tidyBdE/reference/bde_tidy_palettes.md)
-  provides plotting helpers.
+- [Color
+  palettes](https://ropenspain.github.io/tidyBdE/reference/bde_tidy_palettes.md)
 
 ## See also
 
