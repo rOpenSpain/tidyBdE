@@ -4,22 +4,22 @@
 \name{bde_vivid_pal}
 \alias{bde_vivid_pal}
 \alias{bde_rose_pal}
-\title{Superseded BdE palettes}
+\title{Deprecated BdE palettes}
 \usage{
 bde_vivid_pal(...)
 
 bde_rose_pal(...)
 }
 \arguments{
-\item{...}{Additional arguments.}
+\item{...}{Ignored.}
 }
 \value{
 A color palette \link[base:function]{function}.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#superseded}{\figure{lifecycle-superseded.svg}{options: alt='[Superseded]'}}}{\strong{[Superseded]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-These palettes have been superseded. Use \code{\link[=bde_tidy_palettes]{bde_tidy_palettes()}} instead.
+These palettes are deprecated. Use \code{\link[=bde_tidy_palettes]{bde_tidy_palettes()}} instead.
 }
 \examples{
 # Show the vivid palette.

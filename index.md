@@ -81,7 +81,7 @@ institution or compiled from other sources, such as
 [Eurostat](https://ec.europa.eu/eurostat) or [INE](https://www.ine.es/).
 
 Catalog metadata is the main entry point for discovering time series.
-You can search for time series by name:
+You can search for time series by keyword:
 
 ``` r
 library(tidyBdE)
@@ -167,7 +167,7 @@ ggplot(time_series, aes(x = Date, y = EUR_GBP_XR)) +
   geom_smooth(method = "gam", colour = bde_tidy_palettes(n = 2)[2]) +
   labs(
     title = "EUR/GBP exchange rate (2010-2020)",
-    subtitle = "%",
+    subtitle = "GBP per EUR",
     caption = "Source: BdE"
   ) +
   geom_vline(
@@ -235,13 +235,12 @@ options(bde_cache_dir = "./path/to/location")
 When this option is set, **tidyBdE** uses bulk CSV files cached in the
 `bde_cache_dir` directory to speed up data retrieval.
 
-Update cached data after monthly or quarterly releases with the
-following commands:
+Update cached data after new releases with the following commands:
 
 ``` r
 bde_catalog_update()
 
-# Or use `update_cache = TRUE` in most functions.
+# Use `update_cache = TRUE` to refresh the series file as well.
 
 bde_series_load(573214, update_cache = TRUE)
 ```

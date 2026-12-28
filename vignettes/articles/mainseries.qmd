@@ -205,10 +205,14 @@ ggplot(dataset, aes(x = Date, y = data)) +
 
 ## Consumer price index
 
+This series is the year-on-year variation of the Harmonized Index of Consumer
+Prices (HICP, *IPCA* in Spanish) for Spain, published by Eurostat. It is not the
+national consumer price index (*IPC*) published by INE.
+
 ```{r}
 #| label: fig-cprix
 #| echo: false
-#| fig-cap: Consumer price index
+#| fig-cap: Consumer price index (year-on-year variation)
 #| fig-alt: >
 #|   Line chart with dates on the horizontal axis and year-on-year consumer
 #|   price change in percent on the vertical axis. Positive values indicate
@@ -228,7 +232,7 @@ ggplot(dataset, aes(x = Date, y = data)) +
     aes(label = paste(x = data, "%\n", format(Date, "%b-%Y")))
   ) +
   labs(
-    title = "Consumer price index",
+    title = "Consumer price index (year-on-year variation)",
     subtitle = "%",
     caption = "Source: BdE"
   ) +

@@ -12,7 +12,7 @@
       scale_color_bde_c(guide = TRUE)
     Condition
       Error in `scale_color_bde_c()`:
-      ! `guide` must be a <character> vector.
+      ! `guide` must be a guide name, function or object.
 
 ---
 

@@ -1,6 +1,11 @@
 # tidyBdE (development version)
 
 - The minimum required **R** version is now 4.2.0 to support current **ggplot2** dependencies.
+- `bde_catalog_load()` now completes the series aliases and file names missing from the Bank Lending Survey (`"PB"`) catalog, so `bde_series_load()` can load these series.
+- `bde_ind_*()` functions now return an empty tibble instead of an error when BdE resources are unavailable or the series cannot be downloaded.
+- `bde_series_load()` now returns an empty tibble instead of an error when a series file cannot be downloaded or is empty. Other requested series are still returned.
+- `scale_color_bde_c()` and `scale_fill_bde_c()` now accept **ggplot2** guide functions and objects in `guide`, in addition to guide names.
+- `scale_color_bde_c()` and `scale_fill_bde_c()` now reverse the `bde_rose_pal` gradient correctly when `rev = TRUE`.
 
 # tidyBdE 0.7.1
 

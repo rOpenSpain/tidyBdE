@@ -146,6 +146,8 @@ scale_fill_bde_c <- function(
 #' @inheritParams scales_bde palette
 #' @inheritParams bde_tidy_palettes alpha rev
 #'
+#' @returns A \CRANpkg{ggplot2} [scale][ggplot2::Scale] object.
+#'
 #' @noRd
 bde_scale_bde_d <- function(
   aesthetics,
@@ -185,6 +187,8 @@ bde_scale_bde_d <- function(
 #' @inheritParams bde_tidy_palettes alpha rev
 #' @inheritParams ggplot2::continuous_scale guide
 #'
+#' @returns A \CRANpkg{ggplot2} [scale][ggplot2::Scale] object.
+#'
 #' @noRd
 bde_scale_bde_c <- function(
   aesthetics,
@@ -205,9 +209,18 @@ bde_scale_bde_c <- function(
       all(alpha >= 0 & alpha <= 1)
     ),
     "{.arg rev} must be a {.cls logical} vector." = is.logical(rev),
-    "{.arg guide} must be a {.cls character} vector." = is.character(guide),
+    "{.arg guide} must be a guide name, function or object." = any(
+      is.character(guide),
+      is.function(guide),
+      inherits(guide, "Guide")
+    ),
     .envir = .envir
   )
+
+  # Build the guide because ggplot2 does not accept guide functions directly.
+  if (is.function(guide) && !inherits(guide, "Guide")) {
+    guide <- guide()
+  }
 
   cols <- bde_scale_bde_c_cols(palette, alpha = alpha, rev = rev)
   ggplot2::continuous_scale(
@@ -220,14 +233,22 @@ bde_scale_bde_c <- function(
 
 #' Return colors for continuous BdE scales
 #'
+#' Colors in `bde_rose_pal` are reordered to produce a continuous gradient.
+#'
 #' @inheritParams scales_bde palette
 #' @inheritParams bde_tidy_palettes alpha rev
 #'
+#' @returns A [character][base::character] vector of hex color codes.
+#'
 #' @noRd
 bde_scale_bde_c_cols <- function(palette, alpha, rev) {
-  cols <- bde_tidy_palettes(6, palette, alpha = alpha, rev = rev)
+  cols <- bde_tidy_palettes(6, palette, alpha = alpha)
   if (palette == "bde_rose_pal") {
     cols <- cols[c(1, 2, 3, 6, 5, 4)]
+  }
+  # Reverse after reordering to keep the gradient continuous.
+  if (rev) {
+    cols <- rev(cols)
   }
   cols
 }

@@ -13,13 +13,13 @@
 #' ```
 #'
 #' The API is a JSON web service that provides URL-based access to information
-#' available in the Statistics section of Banco de España and the BIEST
-#' application.
+#' available in the Statistics section of the Banco de España website and the
+#' BIEST application.
 #'
 #' The API defines two request types. [bde_series_api_latest()] uses the Latest
 #' Data request to obtain the latest published observation for one or more
 #' series. [bde_series_api_load()] uses the Series List request to obtain the
-#' details of one or more complete series and their metadata.
+#' observations or metadata of one or more series for a given time range.
 #'
 #' @details
 #' Allowed `time_range` values depend on the series frequency:
@@ -55,10 +55,12 @@
 #'
 #' `bde_series_api_load()` returns a [tibble][tibble::tbl_df]. When
 #' `extract_metadata = FALSE`, API dates are parsed as [`Date`][as.Date()]
-#' values and observations are returned in wide or long format according to
-#' `out_format`. When `extract_metadata = TRUE`, it returns one row per valid
-#' series with fields returned by the Series List request, including
-#' `fechaInicio`, `fechaFin` and metadata fields derived from `informacion`.
+#' values. With `out_format = "wide"`, each series is in a separate column named
+#' according to `series_label`. With `out_format = "long"`, the columns are
+#' `Date`, `serie_name` and `serie_value`. When `extract_metadata = TRUE`, it
+#' returns one row per valid series with fields returned by the Series List
+#' request, including `fechaInicio`, `fechaFin` and metadata fields derived
+#' from `informacion`.
 #'
 #' @inheritSection bde_series Series identifiers
 #'
@@ -401,7 +403,15 @@ bde_series_api_load <- function(
   end
 }
 
-# Read and validate a BdE API response.
+#' Read and validate a BdE API response
+#'
+#' @param path Path to the downloaded JSON file.
+#' @param call The call to display in an error message.
+#' @inheritParams bde_series_api series_code
+#'
+#' @returns A [list][base::list] with one element per requested series.
+#'
+#' @noRd
 bde_hlp_api_read_response <- function(path, series_code, call) {
   api_res <- tryCatch(jsonlite::read_json(path), error = function(error) error)
 
@@ -448,7 +458,16 @@ bde_hlp_api_read_response <- function(path, series_code, call) {
   api_res
 }
 
-# Validate required fields in BdE API results.
+#' Validate required fields in BdE API results
+#'
+#' @param api_res A list of BdE API results.
+#' @param required_fields Character vector of required field names.
+#' @param call The call to display in an error message.
+#' @inheritParams bde_series_api series_code
+#'
+#' @returns `api_res`, invisibly.
+#'
+#' @noRd
 bde_hlp_api_require_fields <- function(
   api_res,
   series_code,
@@ -482,7 +501,15 @@ bde_hlp_api_require_fields <- function(
   invisible(api_res)
 }
 
-# Validate that API results preserve the requested series order.
+#' Validate that API results preserve the requested series order
+#'
+#' @param api_res A list of BdE API results.
+#' @param call The call to display in an error message.
+#' @inheritParams bde_series_api series_code
+#'
+#' @returns `api_res`, invisibly.
+#'
+#' @noRd
 bde_hlp_api_match_series <- function(api_res, series_code, call) {
   returned_series <- vapply(
     api_res,
@@ -509,6 +536,8 @@ bde_hlp_api_match_series <- function(api_res, series_code, call) {
 #' @param call The call to display in an error message.
 #' @inheritParams bde_series_api series_code language time_range
 #' @inheritParams bde_catalogs verbose
+#'
+#' @returns `TRUE`, invisibly, when the range is valid or cannot be checked.
 #'
 #' @noRd
 bde_hlp_api_check_range <- function(
@@ -575,6 +604,14 @@ bde_hlp_api_check_range <- function(
   invisible(TRUE)
 }
 
+#' Validate and normalize a time range
+#'
+#' @param call The call to display in an error message.
+#' @inheritParams bde_series_api time_range
+#'
+#' @returns A trimmed [character][base::character] string or `NULL`.
+#'
+#' @noRd
 bde_hlp_api_time_range <- function(time_range, call) {
   if (!is.null(time_range)) {
     time_range <- trimws(as.character(time_range))
@@ -588,6 +625,17 @@ bde_hlp_api_time_range <- function(time_range, call) {
   time_range
 }
 
+#' Check whether an API result is valid
+#'
+#' Displays a warning message when the result contains an error code.
+#'
+#' @param api_res A list of BdE API results.
+#' @param i Position of the result to check.
+#' @inheritParams bde_series_api series_code
+#'
+#' @returns A [logical][base::logical] value.
+#'
+#' @noRd
 bde_hlp_api_result_ok <- function(api_res, series_code, i) {
   err_num <- api_res[[i]]$errNum
 

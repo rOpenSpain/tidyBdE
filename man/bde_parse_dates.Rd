@@ -30,6 +30,11 @@ formats used in this package and may not parse other datasets. See
 
 
 See \code{vignette("csv_manual", package = "tidyBdE")} for details.
+
+Values with only a month and year are converted to the first day of the
+month. Values with only a year are converted to December 31. Unsupported
+formats usually return \code{NA}, but ISO dates such as \code{"2010-01-12"} can be
+parsed incorrectly.
 }
 }
 \examples{

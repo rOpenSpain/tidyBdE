@@ -12,8 +12,13 @@ A \link[base:logical]{logical} value indicating whether BdE resources
 are reachable.
 }
 \description{
-Checks whether \R can access BdE resources at
+Checks whether \R can download a bulk file from the BdE website. See
 \url{https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.html}.
+}
+\details{
+The check is skipped on CRAN, where the function returns \code{FALSE}. If the
+\code{NOT_CRAN} environment variable is unset, non-interactive sessions such as
+\code{Rscript} are treated as CRAN. Set \code{NOT_CRAN=true} to run the check.
 }
 \examples{
 \donttest{

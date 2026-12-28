@@ -35,14 +35,11 @@ Banco de España organizes statistical charts and tables on its website by
 statistical publication or by subject. This document covers the publication
 classification. The Statistics section primarily uses the subject
 classification. Both classifications contain the same tables and download
-URLs.
+URLs, so this guidance applies to both.
 
 The next section describes the available files, their format and their content.
 The section on loading CSV files summarizes the required delimiters and regional
 settings. The annexes list the statistical publications and date formats.
-
-The guidance in this manual applies to both classifications because they
-contain the same tables, organized differently.
 
 ## Time series files
 
@@ -68,15 +65,15 @@ publication type.
 **Example:** Records of the `catalogo_be.csv` file
 
 ```         
-"Alias de la serie","Número secuencial","Nombre de la serie/Código de la
+"Nombre de la serie","Número secuencial","Alias de la
 serie","Nombre del archivo con los valores de la serie","Descripción de la
 serie","Tipo de variable","Código de unidades","Exponente","Número de
 decimales","Descripción de unidades y exponente","Frecuencia de la serie","Fecha
 de la primera observación","Fecha de la última observación","Número de
 observaciones","Título de la serie","Fuente","Notas"
-"SI_1_1.1",3778094,DSPC102016VP30000_ES14A_TSC.T,"SI_1_1.csv",...
-"SI_1_1.2",805995,D_1KH90101,"SI_1_1.csv",...
-"SI_1_1.3",1832510,D_1KH99500_D09,"SI_1_1.csv",...
+DSPC102020WP31000_ES14A_ZU2_TSC.T,4669414,"BE_1_1.1","BE0101.csv",...
+DSPC102020WP30000_ES13_ZU2_TSC.T,4669413,"BE_1_1.2","BE0101.csv",...
+DSPC102020WP51000_ZU2_TSC.T,4669415,"BE_1_1.3","BE0101.csv",...
 ```
 
 **Table time series files**
@@ -90,28 +87,32 @@ change.
 **Example:** Records of a table file
 
 ```         
-"ALIAS DE LA SERIE","BE_23_A.1","BE_23_A.2","BE_23_A.3",...
-"NÚMERO SECUENCIAL",3777714,3777708,3777711,...
-"NOMBRE DE LA SERIE/CÓDIGO DE LA SERIE",...
+"CÓDIGO DE LA SERIE",DSPC102020WP31000_ES14A_ZU2_TSC.T,...
+"NÚMERO SECUENCIAL",4669414,4669413,4669415,...
+"ALIAS DE LA SERIE","BE_1_1.1","BE_1_1.2","BE_1_1.3",...
 "DESCRIPCIÓN DE LA SERIE",...
 "DESCRIPCIÓN DE LAS UNIDADES",...
 "FRECUENCIA","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL",...
-"MAR 1995",88400,68435,1203,...
-"JUN 1995",89949,67556,1122,...
-"SEP 1995",87765,68032,1046,...
+"MAR 1995",1109882.68,423793.28,420295.81,...
+"JUN 1995",1121010.77,427557.95,423527.88,...
+"SEP 1995",1123261.35,430698.31,423671.93,...
 ```
 
 **File naming convention**
 
-The names of time series files follow the pattern `ppccaaa.csv`, where:
+The names of Statistical Bulletin files follow the pattern `ppccaa.csv`, where:
 
 - `pp` is the publication code.
 - `cc` is the chapter number.
-- `aaa` is the table code.
+- `aa` is the table code.
 - `csv` is the file extension.
 
 For example, `be0101.csv` contains the series of Table 1 in Chapter 1 of the
 Statistical Bulletin.
+
+The other publications separate these elements with underscores and do not pad
+them with zeros. For example, `ti_1_1.csv` contains the series of Table 1 in
+Chapter 1 of the Interest Rates publication.
 
 Users can download all time series files for a publication in a compressed
 `pp.zip` file[^1]. Compressed files following the pattern `ppcc.zip` contain
@@ -156,6 +157,10 @@ This field contains the API series code used in Banco de España databases. In
 **tidyBdE**, it is returned as `Nombre_de_la_serie`. Pass this column to the
 `series_code` argument of `bde_series_api_latest()` or
 `bde_series_api_load()`. It corresponds to the API `series_list` parameter.
+
+The Bank Lending Survey (`PB`) catalog is an exception because this field
+contains the series alias. Use `bde_series_load()` with
+`extract_metadata = TRUE` to get the API series code.
 
 **Nombre del archivo con los valores de la serie (name of the file containing
 the series values)**
@@ -203,7 +208,7 @@ This field shows the precision with which the series is measured.
 
 This field describes the unit and exponent codes.
 
-**Frecuencia (frequency)**
+**Frecuencia de la serie (series frequency)**
 
 This field reports the highest frequency at which the series appears in the
 table. For example, if a series appears at monthly and annual frequencies, the
@@ -236,7 +241,7 @@ by the series file. The date format depends on the series frequency. See
 This field gives the number of observations in the sample period covered by the
 series file.
 
-**Título (title)**
+**Título de la serie (series title)**
 
 This field describes the economic concept measured or represented by the series.
 It complements the description field and consists of character strings
@@ -262,9 +267,9 @@ the source and notes.
 
 The six header lines contain:
 
-1.  Series aliases.
+1.  API series codes.
 2.  Sequential numbers.
-3.  API series codes.
+3.  Series aliases.
 4.  Series descriptions.
 5.  Descriptions of units.
 6.  Frequencies.

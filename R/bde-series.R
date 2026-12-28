@@ -12,14 +12,14 @@
 #'
 #' @param series_code A numeric vector of stable BdE sequential numbers, or
 #'   values coercible with [base::as.double()], from the `Numero_secuencial`
-#'   field of the corresponding series. This is not the API series code. See
+#'   field of the corresponding catalog. This is not the API series code. See
 #'   [bde_catalog_load()].
 #' @param series_csv A bulk CSV file name for a series, as defined in the field
 #'   `Nombre_del_archivo_con_los_valores_de_la_serie` of the corresponding
 #'   catalog. See [bde_catalog_load()] and the **About BdE file naming**
 #'   section.
-#' @param series_label An optional character vector of labels to assign to the
-#'   extracted series.
+#' @param series_label An optional character vector of unique labels to assign
+#'   to the extracted series, with one label per series.
 #' @param out_format The output format, either `"wide"` or `"long"`. See
 #'   **Value** for details and the **Examples** section.
 #' @param parse_numeric Logical. If `TRUE`, parse observation columns as double
@@ -41,14 +41,23 @@
 #' [tidyr::pivot_wider()].
 #'
 #' `bde_series_full_load()` returns a [tibble][tibble::tbl_df] with a `Date`
-#' column and the aliases of the time series columns as described in catalog
-#' metadata. See [bde_catalog_load()] and
-#' `vignette("csv_manual", package = "tidyBdE")` for details.
+#' column and one column per series, named with the series alias. See
+#' [bde_catalog_load()] and `vignette("csv_manual", package = "tidyBdE")` for
+#' details.
+#'
+#' When `extract_metadata = TRUE`, both functions return a tibble with six
+#' metadata rows. The `Date` column contains the metadata field names and
+#' `bde_series_load()` ignores `out_format`.
 #'
 #' @note
 #' These functions attempt to parse columns as double values. For some time
 #' series, a warning may be displayed if parsing fails. Set
 #' `parse_numeric = FALSE` to disable numeric parsing.
+#'
+#' If the `NOT_CRAN` environment variable is unset, non-interactive sessions
+#' such as `Rscript` do not download files. Cached files are still used,
+#' otherwise an empty tibble is returned with a message. Set `NOT_CRAN=true` to
+#' allow downloads.
 #'
 #' @section About BdE file naming:
 #' A series alias is a positional code that identifies the location, column or
@@ -59,15 +68,16 @@
 #' aliases. Use `bde_series_full_load()` when you need to work with aliases or
 #' load a complete file.
 #'
-#' The series alias is also used in full CSV files. For example, table
-#' **be_6_1** represents Table 1, Chapter 6 of the Statistical Bulletin
-#' ("BE"). Although it is unique, it is subject to change, for example when a
-#' new table is inserted before it.
+#' Aliases and bulk CSV file names both depend on the table position. For
+#' example, aliases starting with **BE_6_1** belong to Table 1, Chapter 6 of
+#' the Statistical Bulletin ("BE"), stored in `BE0601.csv`. Both may change,
+#' for example when a new table is inserted before it.
 #'
 #' @section Series identifiers:
 #' BdE identifies each series with a stable sequential number
 #' (`Numero_secuencial`) in bulk CSV files and an API series code
-#' (`Nombre_de_la_serie`) in the Statistics web service.
+#' (`Nombre_de_la_serie`) in the Statistics web service
+#' (API).
 #' [bde_series_load()] accepts stable sequential numbers in `series_code`.
 #' [bde_series_api_latest()] and [bde_series_api_load()] use the same argument
 #' for API series codes. Use [bde_catalog_load()] or [bde_catalog_search()] to
@@ -199,7 +209,7 @@ bde_series_load <- function(
       cli::cli_alert_info("Extracting series {.val {x}}.")
     }
 
-    # Match the stable sequential number to the first catalog record available.
+    # Find all catalog records for the stable sequential number.
     csv_file <- all_catalogs[all_catalogs[[1]] == x, c(2, 3)]
 
     if (nrow(csv_file) == 0) {
@@ -216,7 +226,7 @@ bde_series_load <- function(
 
     if (verbose) {
       cli::cli_alert_info(paste0(
-        "Downloading series {.val {x}} from file ",
+        "Loading series {.val {x}} from file ",
         "{.file {csv_file_name}} (alias {.val {alias_serie}})."
       ))
     }
@@ -231,7 +241,8 @@ bde_series_load <- function(
       extract_metadata = extract_metadata
     )
 
-    if (nrow(serie_file) == 0) {
+    # Failed downloads and empty files return `NULL`.
+    if (is.null(serie_file) || nrow(serie_file) == 0) {
       tbl <- bde_hlp_return_null()
       return(tbl)
     }
@@ -407,14 +418,9 @@ bde_series_full_load <- function(
   # Preserve the file-level metadata rows.
   meta_serie <- serie_load[seq_len(6), ]
 
-  # Keep source and notes with the metadata used for aliases.
-  source_notes <- serie_load[serie_load[[1]] %in% c("FUENTE", "NOTAS"), ]
-
   if (extract_metadata) {
     return(meta_serie)
   }
-
-  meta_serie <- dplyr::bind_rows(meta_serie, source_notes)
 
   # Keep observation rows after removing metadata.
   data_serie <- serie_load[-seq_len(6), ]
@@ -423,12 +429,18 @@ bde_series_full_load <- function(
     !toupper(data_serie$Date) %in% c("FUENTE", "NOTAS"),
   ]
 
-  newnames_data <- as.character(meta_serie[4, ])
-  newnames_data[1] <- "Date"
-
   bde_hlp_parse_series(data_serie, parse_dates, parse_numeric, verbose)
 }
 
+#' Parse dates and observations in a series table
+#'
+#' @param data_serie A tibble with a `Date` column and observation columns.
+#' @inheritParams bde_series parse_numeric
+#' @inheritParams bde_catalogs parse_dates verbose
+#'
+#' @returns A [tibble][tibble::tbl_df] with the parsed columns.
+#'
+#' @noRd
 bde_hlp_parse_series <- function(
   data_serie,
   parse_dates,

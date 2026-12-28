@@ -37,8 +37,8 @@ bde_ind_gdp_quarterly(series_label = "GDP_quarterly_value", ...)
 bde_ind_population(series_label = "Population_Spain", ...)
 }
 \arguments{
-\item{series_label}{An optional character vector of labels to assign to the
-extracted series.}
+\item{series_label}{An optional character vector of unique labels to assign
+to the extracted series, with one label per series.}
 
 \item{...}{
   Arguments passed on to \code{\link{bde_series}}
@@ -54,7 +54,8 @@ with the requested series.}
     \item{\code{update_cache}}{Logical. If \code{TRUE}, the requested file is refreshed in
 \code{cache_dir}.}
     \item{\code{cache_dir}}{Path to a cache directory. The directory can also be set
-with \code{options(bde_cache_dir = "path/to/dir")}.}
+with \code{options(bde_cache_dir = "path/to/dir")}. If neither is set, a
+temporary directory is used.}
     \item{\code{verbose}}{Logical. If \code{TRUE}, display informative messages.}
   }}
 }
@@ -68,12 +69,17 @@ is available in \link{bde_ind_db}.
 \details{
 These functions are convenient wrappers for \code{\link[=bde_series_load]{bde_series_load()}} that
 retrieve specific series. Use \verb{verbose = TRUE, extract_metadata = TRUE} to
-inspect the metadata and source.
+inspect the series metadata and the name of the source file.
 }
 \note{
 These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 \code{parse_numeric = FALSE} to disable numeric parsing.
+
+If the \code{NOT_CRAN} environment variable is unset, non-interactive sessions
+such as \code{Rscript} do not download files. Cached files are still used,
+otherwise an empty tibble is returned with a message. Set \code{NOT_CRAN=true} to
+allow downloads.
 }
 \examples{
 \dontshow{if (bde_check_access()) withAutoprint(\{ # examplesIf}

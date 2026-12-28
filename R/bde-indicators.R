@@ -7,7 +7,7 @@
 #' @details
 #' These functions are convenient wrappers for [bde_series_load()] that
 #' retrieve specific series. Use `verbose = TRUE, extract_metadata = TRUE` to
-#' inspect the metadata and source.
+#' inspect the series metadata and the name of the source file.
 #'
 #' @inheritParams bde_series series_label
 #' @inheritDotParams bde_series -series_code -series_csv
@@ -111,12 +111,16 @@ bde_ind_population <- function(series_label = "Population_Spain", ...) {
 #' @encoding UTF-8
 bde_ind_ibex <- bde_ind_ibex_monthly
 
-#' Load one indicator wrapper
+#' Load the series for an indicator wrapper
 #'
 #' @param function_name Name used in `bde_ind_db$tidyBdE_fun`.
 #' @param ... Additional arguments passed to [bde_series_load()].
 #' @param .envir Environment in which to evaluate \CRANpkg{cli} expressions.
 #' @inheritParams bde_series series_label
+#'
+#' @returns A [tibble][tibble::tbl_df] with the indicator series, or an empty
+#'   tibble if the series cannot be loaded. Rows with a missing value in the
+#'   second column are removed.
 #'
 #' @noRd
 bde_hlp_indicator <- function(
@@ -136,5 +140,10 @@ bde_hlp_indicator <- function(
   seq_num <- as.character(seq_num)
 
   econom_ind <- bde_series_load(seq_num, series_label = series_label, ...)
+  # Return early when the series could not be loaded.
+  if (nrow(econom_ind) == 0) {
+    return(econom_ind)
+  }
+
   econom_ind[!is.na(econom_ind[[2]]), ]
 }

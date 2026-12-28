@@ -18,7 +18,7 @@ Tools for retrieving 'Banco de España' ('BdE') time series data as 'tibble' obj
 \item \link[=bde_series]{Bulk CSV time series}
 \item \link[=bde_series_api]{API time series}
 \item \link[=bde_indicators]{Selected indicators}
-\item \code{\link[=bde_tidy_palettes]{bde_tidy_palettes()}} provides plotting helpers.
+\item \link[=bde_tidy_palettes]{Color palettes}
 }
 }
 

@@ -102,6 +102,28 @@ test_that("Continuous scales apply BdE palettes to colour and fill", {
   expect_identical(mod4, colfill2)
 })
 
+test_that("Continuous scales reverse the complete gradient", {
+  for (pal in c("bde_rose_pal", "bde_vivid_pal", "bde_qual_pal")) {
+    x <- seq(0, 1, length.out = 6)
+    expect_identical(
+      scale_color_bde_c(pal, rev = TRUE)$palette(x),
+      rev(scale_color_bde_c(pal)$palette(x))
+    )
+  }
+})
+
+test_that("Continuous scales accept guide functions and objects", {
+  expect_identical(scale_color_bde_c(guide = "none")$guide, "none")
+  expect_s3_class(
+    scale_color_bde_c(guide = ggplot2::guide_colorbar)$guide,
+    "Guide"
+  )
+  expect_s3_class(
+    scale_fill_bde_c(guide = ggplot2::guide_legend())$guide,
+    "GuideLegend"
+  )
+})
+
 test_that("Scale helpers report invalid arguments", {
   expect_snapshot(error = TRUE, scale_fill_bde_c(alpha = "a"))
   expect_snapshot(error = TRUE, scale_color_bde_c(guide = TRUE))

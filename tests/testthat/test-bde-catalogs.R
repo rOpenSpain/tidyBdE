@@ -133,6 +133,33 @@ test_that("Catalogs load cached files and parse search results offline", {
   })
 })
 
+test_that("Catalog load completes Bank Lending Survey aliases", {
+  dir <- local_bde_cache()
+  file <- write_test_catalog(dir, "PB")
+  lines <- readLines(file)
+  lines[2] <- sub(
+    "SERIES_A,101,A,tc_1_1.csv",
+    "PB_1_10.2,101,,PB_1_1",
+    lines[2]
+  )
+  writeLines(lines, file, useBytes = TRUE)
+
+  catalog <- bde_catalog_load("PB", cache_dir = dir)
+  expect_identical(catalog$Alias_de_la_serie, c("PB_1_10.2", "B"))
+  expect_identical(
+    catalog$Nombre_del_archivo_con_los_valores_de_la_serie,
+    c("PB_1_10", "tc_1_1.csv")
+  )
+})
+
+test_that("Live Bank Lending Survey series return data", {
+  skip_on_cran()
+  skip_if_bde_offline()
+
+  result <- bde_series_load(1815495, cache_dir = local_bde_cache())
+  expect_gt(nrow(result), 10)
+})
+
 test_that("Catalogs report unavailable updates offline", {
   dir <- local_bde_cache()
 

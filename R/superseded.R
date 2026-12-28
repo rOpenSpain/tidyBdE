@@ -1,11 +1,11 @@
-#' Superseded BdE palettes
+#' Deprecated BdE palettes
 #'
 #' @description
-#' `r lifecycle::badge('superseded')`
+#' `r lifecycle::badge("deprecated")`
 #'
-#' These palettes have been superseded. Use [bde_tidy_palettes()] instead.
+#' These palettes are deprecated. Use [bde_tidy_palettes()] instead.
 #'
-#' @param ... Additional arguments.
+#' @param ... Ignored.
 #'
 #' @returns A color palette [function][base::function].
 #'

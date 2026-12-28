@@ -35,7 +35,8 @@ catalog. See \strong{Details}.}
 \code{\link[=bde_parse_dates]{bde_parse_dates()}}.}
 
 \item{cache_dir}{Path to a cache directory. The directory can also be set
-with \code{options(bde_cache_dir = "path/to/dir")}.}
+with \code{options(bde_cache_dir = "path/to/dir")}. If neither is set, a
+temporary directory is used.}
 
 \item{update_cache}{Logical. If \code{TRUE}, the requested file is refreshed in
 \code{cache_dir}.}
@@ -53,8 +54,8 @@ with \code{options(bde_cache_dir = "path/to/dir")}.}
 time series catalog metadata. See
 \code{vignette("csv_manual", package = "tidyBdE")} for details.
 
-\code{bde_catalog_update()} returns a \link[base:list]{list} of download results,
-invisibly.
+\code{bde_catalog_update()} returns a \link[base:list]{list} of logical download
+results, invisibly, or an empty tibble if BdE resources are unavailable.
 
 \code{bde_catalog_search()} returns a \link[tibble:tbl_df]{tibble} with matching
 catalog rows.
@@ -83,13 +84,19 @@ Use \code{"ALL"} as a shorthand for loading or updating all catalogs at once.
 If the requested catalog is not cached, \code{bde_catalog_load()} calls
 \code{\link[=bde_catalog_update]{bde_catalog_update()}}.
 
+If the \code{NOT_CRAN} environment variable is unset, non-interactive sessions
+such as \code{Rscript} do not download files. Cached files are still used. Set
+\code{NOT_CRAN=true} to allow downloads.
+
 \strong{Note:} BdE catalog metadata is currently available in Spanish only.
 Therefore, search terms passed to \code{bde_catalog_search()} must be in Spanish
 to retrieve results.
 
-\code{bde_catalog_search()} uses \code{\link[base:grep]{base::grep()}} to find matches in the catalog
-metadata. You can pass \link[base:regex]{regular expressions} to broaden the
-search.
+\code{bde_catalog_search()} uses \code{\link[base:grep]{base::grep()}} to find case-insensitive matches
+in the sequential number, alias, file name, description and title of each
+series. It does not search API series codes. You can pass
+\link[base:regex]{regular expressions} to broaden the search. An error is raised
+if no rows match.
 }
 \examples{
 \dontshow{if (bde_check_access()) withAutoprint(\{ # examplesIf}

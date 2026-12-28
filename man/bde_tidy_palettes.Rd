@@ -13,7 +13,8 @@ bde_tidy_palettes(
 )
 }
 \arguments{
-\item{n}{The number of colors to return. Must be at least \code{1}.}
+\item{n}{The number of colors to return, from \code{1} to \code{6}. Larger values
+return all six colors with a warning.}
 
 \item{palette}{A palette name: \code{"bde_vivid_pal"}, \code{"bde_rose_pal"} or
 \code{"bde_qual_pal"}.}
@@ -30,7 +31,7 @@ A \link[base:character]{character} vector of hex color codes.
 }
 \description{
 These palettes are manually defined based on BdE publications. Each palette
-contains at most six colors.
+contains six colors.
 }
 \examples{
 # Show the BdE vivid palette.

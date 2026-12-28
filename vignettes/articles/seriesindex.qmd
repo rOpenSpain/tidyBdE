@@ -42,6 +42,7 @@ series_clean <- series |>
   filter(!is.na(Numero_secuencial)) |>
   select(
     Numero_secuencial,
+    Nombre_de_la_serie,
     Descripcion_de_la_serie,
     Titulo_de_la_serie,
     Tipo_de_variable,
@@ -87,7 +88,7 @@ library(tidyverse)
 # Search for French GDP.
 fr <- bde_catalog_search("Francia(.*)PIB")
 
-# Display the table in the vignette.
+# Display the table in the article.
 fr |>
   select(Numero_secuencial, Descripcion_de_la_serie) |>
   knitr::kable()
@@ -95,7 +96,7 @@ fr |>
 
 ```{r}
 #| label: tbl-meta
-#| tbl-cap: Metadata of the indicator
+#| tbl-cap: Series metadata
 # Extract the first matching time series.
 fr |>
   # Select the stable sequential number.
@@ -117,6 +118,6 @@ fr |>
   as.double() |>
   # Load the series metadata.
   bde_series_load(extract_metadata = TRUE) |>
-  # Display the table in the vignette.
+  # Display the table in the article.
   knitr::kable()
 ```

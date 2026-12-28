@@ -150,6 +150,12 @@ test_that("Indicators validate labels", {
   expect_snapshot(error = TRUE, bde_ind_gdp_var(series_label = 1))
 })
 
+test_that("Indicators return an empty tibble when loading fails", {
+  local_mocked_bindings(bde_series_load = function(...) dplyr::tibble())
+
+  expect_identical(bde_ind_gdp_var(), dplyr::tibble())
+})
+
 test_that("Indicators drop rows with missing values", {
   local_mocked_bindings(bde_series_load = function(...) {
     dplyr::tibble(

@@ -3,7 +3,7 @@
 #' - [Bulk CSV time series][bde_series]
 #' - [API time series][bde_series_api]
 #' - [Selected indicators][bde_indicators]
-#' - [bde_tidy_palettes()] provides plotting helpers.
+#' - [Color palettes][bde_tidy_palettes]
 #'
 #' @keywords internal
 #' @encoding UTF-8

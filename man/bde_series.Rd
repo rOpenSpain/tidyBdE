@@ -35,11 +35,11 @@ bde_series_full_load(
 \arguments{
 \item{series_code}{A numeric vector of stable BdE sequential numbers, or
 values coercible with \code{\link[base:as.double]{base::as.double()}}, from the \code{Numero_secuencial}
-field of the corresponding series. This is not the API series code. See
+field of the corresponding catalog. This is not the API series code. See
 \code{\link[=bde_catalog_load]{bde_catalog_load()}}.}
 
-\item{series_label}{An optional character vector of labels to assign to the
-extracted series.}
+\item{series_label}{An optional character vector of unique labels to assign
+to the extracted series, with one label per series.}
 
 \item{out_format}{The output format, either \code{"wide"} or \code{"long"}. See
 \strong{Value} for details and the \strong{Examples} section.}
@@ -51,7 +51,8 @@ extracted series.}
 vectors. See \strong{Note}.}
 
 \item{cache_dir}{Path to a cache directory. The directory can also be set
-with \code{options(bde_cache_dir = "path/to/dir")}.}
+with \code{options(bde_cache_dir = "path/to/dir")}. If neither is set, a
+temporary directory is used.}
 
 \item{update_cache}{Logical. If \code{TRUE}, the requested file is refreshed in
 \code{cache_dir}.}
@@ -79,9 +80,13 @@ Long format is more suitable for creating plots with
 \code{\link[tidyr:pivot_wider]{tidyr::pivot_wider()}}.
 
 \code{bde_series_full_load()} returns a \link[tibble:tbl_df]{tibble} with a \code{Date}
-column and the aliases of the time series columns as described in catalog
-metadata. See \code{\link[=bde_catalog_load]{bde_catalog_load()}} and
-\code{vignette("csv_manual", package = "tidyBdE")} for details.
+column and one column per series, named with the series alias. See
+\code{\link[=bde_catalog_load]{bde_catalog_load()}} and \code{vignette("csv_manual", package = "tidyBdE")} for
+details.
+
+When \code{extract_metadata = TRUE}, both functions return a tibble with six
+metadata rows. The \code{Date} column contains the metadata field names and
+\code{bde_series_load()} ignores \code{out_format}.
 }
 \description{
 These functions load BdE time series from the bulk CSV files published by
@@ -97,6 +102,11 @@ See \code{vignette("csv_manual", package = "tidyBdE")} for details.
 These functions attempt to parse columns as double values. For some time
 series, a warning may be displayed if parsing fails. Set
 \code{parse_numeric = FALSE} to disable numeric parsing.
+
+If the \code{NOT_CRAN} environment variable is unset, non-interactive sessions
+such as \code{Rscript} do not download files. Cached files are still used,
+otherwise an empty tibble is returned with a message. Set \code{NOT_CRAN=true} to
+allow downloads.
 }
 \section{About BdE file naming}{
 
@@ -108,17 +118,18 @@ A single time series may appear in different tables, so it can have several
 aliases. Use \code{bde_series_full_load()} when you need to work with aliases or
 load a complete file.
 
-The series alias is also used in full CSV files. For example, table
-\strong{be_6_1} represents Table 1, Chapter 6 of the Statistical Bulletin
-("BE"). Although it is unique, it is subject to change, for example when a
-new table is inserted before it.
+Aliases and bulk CSV file names both depend on the table position. For
+example, aliases starting with \strong{BE_6_1} belong to Table 1, Chapter 6 of
+the Statistical Bulletin ("BE"), stored in \code{BE0601.csv}. Both may change,
+for example when a new table is inserted before it.
 }
 
 \section{Series identifiers}{
 
 BdE identifies each series with a stable sequential number
 (\code{Numero_secuencial}) in bulk CSV files and an API series code
-(\code{Nombre_de_la_serie}) in the Statistics web service.
+(\code{Nombre_de_la_serie}) in the Statistics web service
+(API).
 \code{\link[=bde_series_load]{bde_series_load()}} accepts stable sequential numbers in \code{series_code}.
 \code{\link[=bde_series_api_latest]{bde_series_api_latest()}} and \code{\link[=bde_series_api_load]{bde_series_api_load()}} use the same argument
 for API series codes. Use \code{\link[=bde_catalog_load]{bde_catalog_load()}} or \code{\link[=bde_catalog_search]{bde_catalog_search()}} to

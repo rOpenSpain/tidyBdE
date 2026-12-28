@@ -2,9 +2,10 @@
 #'
 #' @description
 #' These palettes are manually defined based on BdE publications. Each palette
-#' contains at most six colors.
+#' contains six colors.
 #'
-#' @param n The number of colors to return. Must be at least `1`.
+#' @param n The number of colors to return, from `1` to `6`. Larger values
+#'   return all six colors with a warning.
 #' @param palette A palette name: `"bde_vivid_pal"`, `"bde_rose_pal"` or
 #'   `"bde_qual_pal"`.
 #' @param alpha Alpha transparency level in the range `[0, 1]`, where `0` is

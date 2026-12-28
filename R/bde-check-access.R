@@ -1,8 +1,13 @@
 #' Check access to BdE resources
 #'
 #' @description
-#' Checks whether \R can access BdE resources at
+#' Checks whether \R can download a bulk file from the BdE website. See
 #' <https://www.bde.es/webbe/en/estadisticas/recursos/descargas-completas.html>.
+#'
+#' @details
+#' The check is skipped on CRAN, where the function returns `FALSE`. If the
+#' `NOT_CRAN` environment variable is unset, non-interactive sessions such as
+#' `Rscript` are treated as CRAN. Set `NOT_CRAN=true` to run the check.
 #'
 #' @returns A [logical][base::logical] value indicating whether BdE resources
 #'   are reachable.
@@ -37,7 +42,8 @@ bde_check_access <- function() {
 
 #' Check whether the current session is running on CRAN
 #'
-#' @returns A [logical][base::logical] value.
+#' @returns A [logical][base::logical] value. If `NOT_CRAN` is unset,
+#'   non-interactive sessions are treated as CRAN.
 #'
 #' @noRd
 on_cran <- function() {
@@ -49,6 +55,11 @@ on_cran <- function() {
   }
 }
 
+#' Return the URL used to check access to BdE resources
+#'
+#' @returns A [character][base::character] string with the URL.
+#'
+#' @noRd
 bde_check_url <- function() {
   url <- paste0(
     "https://www.bde.es/webbe/es/estadisticas/",

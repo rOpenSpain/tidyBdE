@@ -33,13 +33,19 @@
 #' If the requested catalog is not cached, `bde_catalog_load()` calls
 #' [bde_catalog_update()].
 #'
+#' If the `NOT_CRAN` environment variable is unset, non-interactive sessions
+#' such as `Rscript` do not download files. Cached files are still used. Set
+#' `NOT_CRAN=true` to allow downloads.
+#'
 #' **Note:** BdE catalog metadata is currently available in Spanish only.
 #' Therefore, search terms passed to `bde_catalog_search()` must be in Spanish
 #' to retrieve results.
 #'
-#' `bde_catalog_search()` uses [base::grep()] to find matches in the catalog
-#' metadata. You can pass [regular expressions][base::regex] to broaden the
-#' search.
+#' `bde_catalog_search()` uses [base::grep()] to find case-insensitive matches
+#' in the sequential number, alias, file name, description and title of each
+#' series. It does not search API series codes. You can pass
+#' [regular expressions][base::regex] to broaden the search. An error is raised
+#' if no rows match.
 #'
 #' @param catalog A catalog identifier or `"ALL"` to load or update every
 #'   catalog. See **Details**.
@@ -48,7 +54,8 @@
 #' @param update_cache Logical. If `TRUE`, the requested file is refreshed in
 #'   `cache_dir`.
 #' @param cache_dir Path to a cache directory. The directory can also be set
-#'   with `options(bde_cache_dir = "path/to/dir")`.
+#'   with `options(bde_cache_dir = "path/to/dir")`. If neither is set, a
+#'   temporary directory is used.
 #' @param verbose Logical. If `TRUE`, display informative messages.
 #' @param pattern Regular expression to search for. See **Details** and
 #'   **Examples**.
@@ -60,8 +67,8 @@
 #' time series catalog metadata. See
 #' `vignette("csv_manual", package = "tidyBdE")` for details.
 #'
-#' `bde_catalog_update()` returns a [list][base::list] of download results,
-#' invisibly.
+#' `bde_catalog_update()` returns a [list][base::list] of logical download
+#' results, invisibly, or an empty tibble if BdE resources are unavailable.
 #'
 #' `bde_catalog_search()` returns a [tibble][tibble::tbl_df] with matching
 #' catalog rows.
@@ -204,7 +211,7 @@ bde_catalog_load <- function(
     catalog_load <- catalog_load[-1, ]
 
     catalog_load <- bde_hlp_tochar(catalog_load)
-    catalog_load
+    bde_hlp_fill_alias(catalog_load)
   })
 
   res_all <- unlist(lapply(final_catalog, is.null))
@@ -355,4 +362,26 @@ bde_catalog_search <- function(pattern, ...) {
     ))
   }
   search_results
+}
+
+#' Complete missing series aliases in catalog metadata
+#'
+#' The Bank Lending Survey catalog leaves the alias empty, stores it in the
+#' series code field and truncates the file names of tables with two digits.
+#' The alias identifies the table, so it is used to restore the file name.
+#'
+#' @param tbl A catalog table with character columns.
+#'
+#' @returns `tbl` with the completed alias and file name columns.
+#'
+#' @noRd
+bde_hlp_fill_alias <- function(tbl) {
+  to_fill <- is.na(tbl$Alias_de_la_serie) &
+    grepl("^PB_.+[.][0-9]+$", tbl$Nombre_de_la_serie)
+  alias <- tbl$Nombre_de_la_serie[to_fill]
+
+  tbl$Alias_de_la_serie[to_fill] <- alias
+  file_col <- "Nombre_del_archivo_con_los_valores_de_la_serie"
+  tbl[[file_col]][to_fill] <- sub("[.][0-9]+$", "", alias)
+  tbl
 }

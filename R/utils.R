@@ -35,6 +35,11 @@
 #' ```
 #' See `vignette("csv_manual", package = "tidyBdE")` for details.
 #'
+#' Values with only a month and year are converted to the first day of the
+#' month. Values with only a year are converted to December 31. Unsupported
+#' formats usually return `NA`, but ISO dates such as `"2010-01-12"` can be
+#' parsed incorrectly.
+#'
 #' @param dates_to_parse A character vector of date strings to parse.
 #'
 #' @returns A vector of [`Date`][as.Date()] values.
@@ -117,8 +122,13 @@ bde_parse_dates <- function(dates_to_parse) {
 
 #' Resolve a cache directory
 #'
+#' Creates the directory when it is set by `cache_dir` or the `bde_cache_dir`
+#' option and does not exist.
+#'
 #' @param suffix Optional suffix to append to the cache path.
 #' @inheritParams bde_catalogs cache_dir verbose
+#'
+#' @returns A [character][base::character] string with the cache path.
 #'
 #' @noRd
 bde_hlp_cachedir <- function(cache_dir = NULL, verbose = FALSE, suffix = NULL) {
@@ -175,6 +185,8 @@ bde_hlp_cachedir <- function(cache_dir = NULL, verbose = FALSE, suffix = NULL) {
 #' @param retry Logical. If `TRUE`, retry once after a failed download.
 #' @inheritParams bde_catalogs verbose
 #'
+#' @returns `TRUE` if the download succeeds, `FALSE` otherwise.
+#'
 #' @noRd
 bde_hlp_download <- function(url, local_file, verbose, retry = TRUE) {
   resource <- basename(sub("\\?.*$", "", url))
@@ -226,6 +238,9 @@ bde_hlp_download <- function(url, local_file, verbose, retry = TRUE) {
 #'
 #' @param tbl A tibble to process.
 #' @param preserve Character vector of column names to preserve.
+#'
+#' @returns A [tibble][tibble::tbl_df] with the converted columns.
+#'
 #' @noRd
 bde_hlp_guess <- function(tbl, preserve = "") {
   for (i in names(tbl)) {
@@ -244,6 +259,9 @@ bde_hlp_guess <- function(tbl, preserve = "") {
 #'
 #' @param tbl A tibble to process.
 #' @param preserve Character vector of column names to preserve.
+#'
+#' @returns A [tibble][tibble::tbl_df] with the converted columns.
+#'
 #' @noRd
 bde_hlp_tochar <- function(tbl, preserve = "") {
   for (i in names(tbl)) {
@@ -258,6 +276,9 @@ bde_hlp_tochar <- function(tbl, preserve = "") {
 #'
 #' @param tbl A tibble to process.
 #' @param preserve Character vector of column names to preserve.
+#'
+#' @returns A [tibble][tibble::tbl_df] with the converted columns.
+#'
 #' @noRd
 bde_hlp_todouble <- function(tbl, preserve = "") {
   for (i in names(tbl)) {
@@ -276,7 +297,7 @@ bde_hlp_todouble <- function(tbl, preserve = "") {
 #'
 #' @param msg Optional message to display before returning the empty tibble.
 #'
-#' @returns A [tibble][tibble::tbl_df].
+#' @returns An empty [tibble][tibble::tbl_df].
 #'
 #' @noRd
 bde_hlp_return_null <- function(msg = NULL) {
@@ -290,7 +311,8 @@ bde_hlp_return_null <- function(msg = NULL) {
 #' Match an argument with a clear error message
 #'
 #' @param arg The argument to match.
-#' @param choices The valid choices for the argument.
+#' @param choices The valid choices for the argument. If missing, they are taken
+#'   from the default value in the calling function.
 #' @param .call The call to display in the error message.
 #'
 #' @returns A [character][base::character] vector containing the matched value.

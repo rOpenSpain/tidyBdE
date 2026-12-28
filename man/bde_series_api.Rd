@@ -30,8 +30,8 @@ or \code{"en"} for English.}
 
 \item{verbose}{Logical. If \code{TRUE}, display informative messages.}
 
-\item{series_label}{An optional character vector of labels to assign to the
-extracted series.}
+\item{series_label}{An optional character vector of unique labels to assign
+to the extracted series, with one label per series.}
 
 \item{out_format}{The output format, either \code{"wide"} or \code{"long"}. See
 \strong{Value} for details and the \strong{Examples} section.}
@@ -53,10 +53,12 @@ the Latest Data request such as \code{serie}, \code{descripcionCorta}, \code{cod
 
 \code{bde_series_api_load()} returns a \link[tibble:tbl_df]{tibble}. When
 \code{extract_metadata = FALSE}, API dates are parsed as \code{\link[=as.Date]{Date}}
-values and observations are returned in wide or long format according to
-\code{out_format}. When \code{extract_metadata = TRUE}, it returns one row per valid
-series with fields returned by the Series List request, including
-\code{fechaInicio}, \code{fechaFin} and metadata fields derived from \code{informacion}.
+values. With \code{out_format = "wide"}, each series is in a separate column named
+according to \code{series_label}. With \code{out_format = "long"}, the columns are
+\code{Date}, \code{serie_name} and \code{serie_value}. When \code{extract_metadata = TRUE}, it
+returns one row per valid series with fields returned by the Series List
+request, including \code{fechaInicio}, \code{fechaFin} and metadata fields derived
+from \code{informacion}.
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
@@ -64,13 +66,13 @@ series with fields returned by the Series List request, including
 These functions retrieve BdE time series using the \href{https://www.bde.es/webbe/en/estadisticas/recursos/api-estadisticas-bde.html}{\strong{Statistics web service (API)}}.
 
 The API is a JSON web service that provides URL-based access to information
-available in the Statistics section of Banco de España and the BIEST
-application.
+available in the Statistics section of the Banco de España website and the
+BIEST application.
 
 The API defines two request types. \code{\link[=bde_series_api_latest]{bde_series_api_latest()}} uses the Latest
 Data request to obtain the latest published observation for one or more
 series. \code{\link[=bde_series_api_load]{bde_series_api_load()}} uses the Series List request to obtain the
-details of one or more complete series and their metadata.
+observations or metadata of one or more series for a given time range.
 }
 \details{
 Allowed \code{time_range} values depend on the series frequency:
@@ -88,7 +90,8 @@ the series frequency. For example, monthly series return \code{"30M"}.
 
 BdE identifies each series with a stable sequential number
 (\code{Numero_secuencial}) in bulk CSV files and an API series code
-(\code{Nombre_de_la_serie}) in the Statistics web service.
+(\code{Nombre_de_la_serie}) in the Statistics web service
+(API).
 \code{\link[=bde_series_load]{bde_series_load()}} accepts stable sequential numbers in \code{series_code}.
 \code{\link[=bde_series_api_latest]{bde_series_api_latest()}} and \code{\link[=bde_series_api_load]{bde_series_api_load()}} use the same argument
 for API series codes. Use \code{\link[=bde_catalog_load]{bde_catalog_load()}} or \code{\link[=bde_catalog_search]{bde_catalog_search()}} to

@@ -190,6 +190,28 @@ test_that("Series load handles unavailable aliases from mocked files", {
   expect_identical(long, dplyr::tibble())
 })
 
+test_that("Series load keeps available series when a download fails", {
+  local_mocked_bindings(
+    bde_catalog_load = function(...) {
+      dplyr::tibble(
+        catalog = c("TC", "TC"),
+        Numero_secuencial = c(101, 102),
+        Alias_de_la_serie = c("A", "B"),
+        Nombre_del_archivo_con_los_valores_de_la_serie = c("a.csv", "b.csv")
+      )
+    },
+    bde_series_full_load = function(series_csv, ...) {
+      if (series_csv == "a.csv") {
+        return(invisible())
+      }
+      dplyr::tibble(Date = as.Date("2024-01-01"), B = 1)
+    }
+  )
+
+  expect_identical(bde_series_load(101), dplyr::tibble())
+  expect_named(bde_series_load(c(101, 102)), c("Date", "102"))
+})
+
 test_that("Series full load reads cached files without downloading", {
   dir <- local_bde_cache()
   write_test_series(dir, "ti_1_1.csv")
