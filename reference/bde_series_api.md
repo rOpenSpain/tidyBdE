@@ -151,15 +151,14 @@ xr |>
   bde_series_api_latest(language = "en") |>
   glimpse()
 #> Rows: 3
-#> Columns: 8
+#> Columns: 7
 #> $ serie            <chr> "DTCCBCEUSDEUR.B", "DTCCBCEJPYEUR.B", "DTCCBCECHFEUR.…
 #> $ descripcionCorta <chr> "Exchange rates. US dollars per euro (USD/EUR)", "Exc…
 #> $ codFrecuencia    <chr> "D", "D", "D"
 #> $ decimales        <int> 4, 4, 4
 #> $ simbolo          <chr> "USD", "JPY", "CHF"
-#> $ tendencia        <chr> "+", "+", "="
-#> $ fechaValor       <date> 2026-12-24, 2026-12-24, 2026-12-24
-#> $ valor            <dbl> 1.0695, 173.2100, 0.9249
+#> $ fechaValor       <date> 2026-12-28, 2026-12-28, 2026-12-28
+#> $ valor            <dbl> 1.0677, 173.5800, 0.9237
 
 # Extract the last 12 months.
 xr |>
@@ -167,10 +166,10 @@ xr |>
   pull(Nombre_de_la_serie) |>
   bde_series_api_load(language = "en", time_range = "12M") |>
   glimpse()
-#> Rows: 262
+#> Rows: 261
 #> Columns: 2
-#> $ Date            <date> 2026-12-24, 2026-12-23, 2026-12-22, 2026-12-21, 2026-…
-#> $ DTCCBCEUSDEUR.B <dbl> 1.0695, 1.0678, 1.0690, 1.0707, 1.0704, 1.0711, 1.0704…
+#> $ Date            <date> 2026-12-28, 2026-12-25, 2026-12-24, 2026-12-23, 2026-…
+#> $ DTCCBCEUSDEUR.B <dbl> 1.0677, NA, 1.0695, 1.0678, 1.0690, 1.0707, 1.0704, 1.…
 
 # Extract metadata.
 xr |>
@@ -190,14 +189,14 @@ xr |>
 #> $ decimales                <int> 4
 #> $ simbolo                  <chr> "USD"
 #> $ fechaInicio              <date> 1999-01-04
-#> $ fechaFin                 <date> 2026-12-24
+#> $ fechaFin                 <date> 2026-12-28
 #> $ Name                     <chr> "Exchange rates. US dollars per euro (USD/EUR…
 #> $ Description              <chr> "Currency exchange rates. European Central Ba…
 #> $ Units                    <chr> "Dólares de Estados Unidos por Euro"
 #> $ Decimals                 <chr> "4"
-#> $ `Number of observations` <chr> "7.299"
-#> $ `First value`            <chr> "[04/01/1999] 1.0695 USD"
-#> $ `Last value`             <chr> "[24/12/2026] 1.0695 USD"
+#> $ `Number of observations` <chr> "7.301"
+#> $ `First value`            <chr> "[04/01/1999] 1.0677 USD"
+#> $ `Last value`             <chr> "[28/12/2026] 1.0677 USD"
 #> $ `Min value`              <chr> "[26/10/2000] 0.8252 USD"
 #> $ `Max value`              <chr> "[15/07/2008] 1.5990 USD"
 #> $ Source                   <chr> "BANCO CENTRAL EUROPEO"
